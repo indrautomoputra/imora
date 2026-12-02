@@ -13,7 +13,7 @@ const en = {
   },
   keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
   sertifikatSub: "National & international trainings and certifications.",
-  portofolioSub: "6+ products - dashboards, infographics, mapping, web apps, and e-learning.",
+  portofolioSub: "7+ products - dashboards, infographics, mapping, web apps, and e-learning.",
   kontakSub: "For collaboration, further information, or humanitarian data needs.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
   tentangTitle: "About Me",
@@ -33,14 +33,19 @@ const en = {
     "Web Development": "Web Development"
   },
   certs: [
+    "BNSP - Disaster Command Post Operator",
+    "BNSP - Humanitarian Aid Distribution Coordinator",
     "GIS Training - PMI Pusat",
     "Emergency Areas & Camp Management - Italian Red Cross",
     "CEA Orientation - PMI Pusat",
-    "Disaster Impact Prediction - Pacmann.io",
+    "Disaster Impact Prediction - PMI Pusat (Pacmann.io)",
     "OSM Training - OpenStreetMap Indonesia",
     "Information Management Training - PMI Pusat",
     "ICRC - COVID-19 Corpse Management",
-    "12x Microsoft Learn - Power BI & Data Analytics"
+    "12x Microsoft Learn - Power BI & Data Analytics",
+    "Training of Facilitators - PMI (2017)",
+    "Command Post Specialization Training - PMI (2016)",
+    "Basic KSR Orientation - PMI Palopo (2015)"
   ],
   products: [
     { name: "PMI South Sulawesi Training Dashboard", desc: "Google Sites-based dashboard monitoring KSR PMI training across South Sulawesi." },

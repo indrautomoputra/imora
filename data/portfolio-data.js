@@ -1,9 +1,9 @@
 ﻿const profile = {
   stats: [
     { label: "Tahun Pengalaman", value: "10+" },
-    { label: "Penugasan", value: "34+" },
+    { label: "Penugasan", value: "40+" },
     { label: "Pelatihan", value: "30+" },
-    { label: "Produk", value: "6+" }
+    { label: "Produk", value: "7+" }
   ],
   // Quick facts in the About section; en.facts translates them by index
   facts: [
@@ -14,7 +14,8 @@
   skills: {
     "GIS & Pemetaan": [
       { name: "QGIS", icon: "fa-map-marked-alt" },
-      { name: "OpenStreetMap", icon: "fa-globe-asia" }
+      { name: "OpenStreetMap", icon: "fa-globe-asia" },
+      { name: "JOSM", icon: "fa-draw-polygon" }
     ],
     "Data & Analisis": [
       { name: "Power BI", icon: "fa-chart-bar" },
@@ -26,7 +27,8 @@
     ],
     "Manajemen Informasi": [
       { name: "Information Management", icon: "fa-database" },
-      { name: "Report Writing", icon: "fa-file-alt" }
+      { name: "Report Writing", icon: "fa-file-alt" },
+      { name: "Photoshop & Illustrator", icon: "fa-pen-nib" }
     ],
     "Web Development": [
       { name: "React.js", icon: "fab fa-react" },
@@ -38,14 +40,19 @@
 };
 
 const certs = [
+  "BNSP - Operator Posko Kebencanaan",
+  "BNSP - Koordinator Distribusi Bantuan Kemanusiaan",
   "Lokalatih GIS - PMI Pusat",
   "Emergency Areas & Camp Management - Italian Red Cross",
   "Orientasi CEA - PMI Pusat",
-  "Disaster Impact Prediction - Pacmann.io",
+  "Disaster Impact Prediction - PMI Pusat (Pacmann.io)",
   "Training OSM - OpenStreetMap Indonesia",
   "Lokalatih Information Management - PMI Pusat",
   "ICRC - Pemulasaran Jenazah Covid-19",
-  "12x Microsoft Learn - Power BI & Data Analytics"
+  "12x Microsoft Learn - Power BI & Data Analytics",
+  "Training of Fasilitator - PMI (2017)",
+  "Pelatihan Spesialisasi Posko - PMI (2016)",
+  "Orientasi KSR Dasar - PMI Kota Palopo (2015)"
 ];
 
 const products = [
