@@ -9,84 +9,94 @@
        msedge --headless --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=assets/CV-Indra-Utomo-Putra-Syarif.pdf cv/cv.html -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <style>
+    /* Look follows the owner's RC Style Guide (github.com/indrautomoputra/rc-style-guide): tokens from 01-fondasi.md,
+       chip / kpi / table / footer from 02-komponen.md, with sizes in pt/mm for A4 print. */
     @page { size: A4; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --ink: #111; --muted: #3f3f46; --accent: #e11d48; --yellow: #ffd23f; --blue: #7cc4ff; --green: #7ee2a8; --pink: #ffa6d9; --cream: #fdf6e3; }
+    :root {
+      --color-red: #D22730; --color-navy: #011E41; --color-white: #FFFFFF; --color-bg: #FAFAF9;
+      --color-gray-50: #F5F5F4; --color-gray-100: #EFEFED; --color-gray-200: #E7E5E4; --color-gray-500: #706964; --color-gray-600: #57534E; --color-gray-700: #3F3B38;
+      --font-body: "Inter", system-ui, sans-serif; --font-mono: "JetBrains Mono", Consolas, monospace;
+      --radius-md: 10px; --radius-lg: 14px; --radius-full: 999px;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+    }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { font-family: "Space Grotesk", sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; background: #e5e5e5; }
-    /* Two fixed A4 pages; content is split by hand so nothing breaks mid-section. Check the PDF after edits: overflow is clipped. */
-    .page { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto; background: #fff; display: flex; flex-direction: column; break-after: page; }
+    body { font-family: var(--font-body); font-feature-settings: "cv11", "ss01"; color: var(--color-gray-700); font-size: 9.2pt; line-height: 1.43; background: var(--color-gray-200); }
+    /* Three fixed A4 pages; content is split by hand so nothing breaks mid-section. Check the PDF after edits: overflow is clipped. */
+    .page { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto; background: var(--color-white); display: flex; flex-direction: column; break-after: page; }
     .page:last-child { break-after: auto; }
-    @media screen { .page { margin: 24px auto; box-shadow: 0 4px 24px rgba(0,0,0,.15); } }
-    @media print { body { background: #fff; } }
-    .mini { background: var(--cream); border-bottom: 3px solid var(--ink); padding: 6mm 12mm; display: flex; justify-content: space-between; align-items: baseline; }
-    .mini b { font-family: "Archivo Black", sans-serif; font-size: 14pt; }
-    .mini span { font-weight: 600; font-size: 9pt; }
+    @media screen { .page { margin: var(--space-6) auto; } }
+    @media print { body { background: var(--color-white); } }
 
-    /* Page 3: assignment history table */
-    .history { padding: 6mm 12mm 4mm; flex: 1; }
-    .history table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.2; }
-    .history th { text-align: left; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .05em; border-bottom: 2px solid var(--ink); padding: 0 6px 3px; }
-    .history td { padding: 1px 5px; border-bottom: 1px solid #d4d4d8; vertical-align: top; }
-    .history td:first-child { white-space: nowrap; font-weight: 600; width: 24mm; }
-    .history td:last-child { width: 48mm; color: var(--muted); }
-    .history tr.year td { border-bottom: 2px solid var(--ink); padding-top: 4px; }
-    .history tr.year b { font-family: "Archivo Black", sans-serif; font-size: 9.5pt; background: var(--yellow); border: 2px solid var(--ink); padding: 0 6px; }
-    .history .note { font-size: 8pt; color: var(--muted); margin: 4px 0 6px; }
+    h1, h2, h3 { color: var(--color-navy); letter-spacing: -0.02em; }
+    h2 { font-size: 13pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: var(--space-3); }
+    h3 { font-size: 10pt; font-weight: 600; line-height: 1.35; }
+    a { color: var(--color-red); text-decoration: none; }
 
-    header { background: var(--cream); border-bottom: 3px solid var(--ink); padding: 6mm 12mm 5mm; display: flex; gap: 8mm; align-items: center; }
-    .photo { width: 34mm; height: 40mm; flex: none; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--pink) center 18% / cover no-repeat; }
-    .name { font-family: "Archivo Black", sans-serif; font-size: 25pt; line-height: 1.05; }
-    .name span { background: var(--yellow); border: 3px solid var(--ink); padding: 0 6px; display: inline-block; margin-top: 4px; box-shadow: 3px 3px 0 var(--ink); }
-    .role { font-size: 11pt; font-weight: 600; margin: 10px 0 8px; }
-    .contacts { display: flex; flex-wrap: wrap; gap: 5px 8px; font-size: 8.6pt; font-weight: 600; }
-    .contacts a, .contacts span { color: var(--ink); text-decoration: none; border: 2px solid var(--ink); background: #fff; padding: 1px 7px; }
+    header { padding: 9mm 13mm 5mm; display: flex; gap: 8mm; align-items: center; }
+    .photo { width: 34mm; height: 40mm; flex: none; border-radius: 18px; background: var(--color-gray-100) center 18% / cover no-repeat; }
+    .name { font-size: 27pt; font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
+    .name span { color: var(--color-red); }
+    .role { font-size: 10.6pt; font-weight: 600; color: var(--color-navy); margin-top: var(--space-2); }
+    .focus { color: var(--color-gray-500); margin-bottom: var(--space-3); }
+    .contacts, .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .contacts a, .contacts span, .tag { padding: 3px var(--space-2); border-radius: var(--radius-full); background: var(--color-gray-100); font-size: 7.8pt; font-weight: 500; line-height: 1.5; color: var(--color-gray-600); }
+    .tag { border-radius: var(--radius-md); }
 
-    main { display: grid; grid-template-columns: 62mm 1fr; flex: 1; }
-    aside { border-right: 3px solid var(--ink); padding: 6mm 7mm 6mm 12mm; background: #fafafa; }
-    section.main { padding: 5mm 12mm 4mm 8mm; }
+    .mini { padding: 9mm 13mm 5mm; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--color-gray-200); }
+    .mini b { font-size: 13pt; font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
+    .mini span { font-size: 8.6pt; color: var(--color-gray-500); }
 
-    h2 { font-family: "Archivo Black", sans-serif; font-size: 11pt; letter-spacing: .02em; display: inline-block; border: 2px solid var(--ink); padding: 1px 8px; margin-bottom: 8px; }
+    /* Key numbers (counts come from the assignment history on page 3) */
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); padding: 0 13mm 6mm; }
+    .stat { padding: var(--space-3); border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); }
+    .stat b { display: block; margin-bottom: var(--space-1); font-size: 16pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-navy); }
+    .stat span { display: block; font-size: 7.8pt; line-height: 1.35; color: var(--color-gray-500); }
+
+    main { display: grid; grid-template-columns: 64mm 1fr; flex: 1; border-top: 1px solid var(--color-gray-200); }
+    .mini + main { border-top: 0; }
+    aside { padding: 6mm 7mm 6mm 13mm; background: var(--color-bg); border-right: 1px solid var(--color-gray-200); }
+    section.main { padding: 6mm 13mm 4mm 8mm; }
     .block { margin-bottom: 6mm; }
     .block:last-child { margin-bottom: 0; }
-    h2.y { background: var(--yellow); } h2.b { background: var(--blue); } h2.g { background: var(--green); } h2.p { background: var(--pink); }
 
-    p { color: var(--muted); }
-    .lead { color: var(--ink); font-size: 10pt; }
-    ul { padding-left: 1.05em; }
-    li { margin-bottom: 3px; }
-    li::marker { color: var(--accent); }
+    .lead { font-size: 9.6pt; margin-bottom: var(--space-2); }
+    ul { padding-left: 1.1em; }
+    li { margin-bottom: 2px; }
+    li::marker { color: var(--color-red); }
+    .skill { margin-bottom: var(--space-2); line-height: 1.45; }
+    .skill b { display: block; font-size: 9pt; font-weight: 600; color: var(--color-navy); }
+    .skill span { font-size: 8.6pt; color: var(--color-gray-600); }
 
-    .skill { margin-bottom: 6px; }
-    .skill b { display: block; font-size: 9pt; }
-    .skill span { color: var(--muted); font-size: 8.8pt; }
+    .item { margin-bottom: var(--space-3); break-inside: avoid; }
+    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+    .employer { margin-bottom: var(--space-3); }
+    .when { font-family: var(--font-mono); font-size: 8pt; font-weight: 500; white-space: nowrap; color: var(--color-gray-500); }
+    .item ul { margin: 2px 0; }
+    .item p, .hint { font-size: 8.8pt; color: var(--color-gray-600); }
+    .sub { font-size: 9pt; font-weight: 600; color: var(--color-navy); margin: 6px 0 3px; }
+    .portfolio b { font-weight: 600; color: var(--color-navy); }
+    .link { font-weight: 500; }
+    .dense { font-size: 8.8pt; line-height: 1.42; }
 
-    /* Key numbers band under the page-1 header (counts come from the assignment history on page 3) */
-    .stats { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 3px solid var(--ink); }
-    .stat { padding: 2.5mm 4mm; border-right: 2px solid var(--ink); }
-    .stat:last-child { border-right: 0; }
-    .stat b { font-family: "Archivo Black", sans-serif; font-size: 15pt; display: block; line-height: 1.1; }
-    .stat span { font-size: 7.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.25; display: block; }
+    /* Page 3: assignment history table */
+    .history { padding: 5mm 13mm 3mm; flex: 1; }
+    .history h2 { margin-bottom: var(--space-1); }
+    .history .hint { margin-bottom: var(--space-2); color: var(--color-gray-500); }
+    .table-wrap { border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 7.3pt; line-height: 1.22; }
+    th { padding: 4px var(--space-3); text-align: left; background: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200); font-size: 7pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-gray-500); }
+    td { padding: 1.2px var(--space-3); vertical-align: top; border-bottom: 1px solid var(--color-gray-200); }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { white-space: nowrap; font-weight: 500; color: var(--color-navy); width: 27mm; }
+    td:last-child { width: 45mm; color: var(--color-gray-600); }
+    tr.year td { padding: 1.5px var(--space-3); background: var(--color-gray-50); font-weight: 400; color: var(--color-gray-500); }
+    tr.year b { font-weight: 700; font-size: 8.4pt; color: var(--color-navy); }
 
-    .item { border-left: 3px solid var(--ink); padding-left: 10px; margin-bottom: 9px; position: relative; break-inside: avoid; }
-    .item::before { content: ""; position: absolute; left: -7px; top: 4px; width: 9px; height: 9px; background: var(--accent); border: 2px solid var(--ink); }
-    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .item-head h3 { font-size: 10.2pt; font-weight: 700; }
-    .when { font-size: 8.4pt; font-weight: 700; white-space: nowrap; background: var(--cream); border: 1.5px solid var(--ink); padding: 0 5px; }
-    .item ul { margin: 3px 0 3px; }
-    .item p { font-size: 9pt; }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .tag { border: 1.5px solid var(--ink); padding: 0 6px; font-size: 8.4pt; font-weight: 600; }
-    .sub { font-size: 8.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin: 6px 0 3px; }
-    .portfolio li b { font-weight: 700; color: var(--ink); }
-    .portfolio li { color: var(--muted); }
-    .link { color: var(--accent); font-weight: 700; text-decoration: none; }
-
-    footer { border-top: 3px solid var(--ink); background: var(--ink); color: #fff; font-size: 8pt; padding: 3mm 12mm; display: flex; justify-content: space-between; }
-    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer { background: var(--color-navy); border-top: 3px solid var(--color-red); color: #9CA3AF; font-size: 7.8pt; padding: 3mm 13mm; display: flex; justify-content: space-between; }
+    footer a { color: #F5F5F4; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -95,8 +105,9 @@
   <header>
     <div class="photo" style="background-image: url('../assets/images/profile.jpg')" role="img" aria-label="Foto Indra Utomo Putra Syarif"></div>
     <div>
-      <h1 class="name"><span style="margin:0 0 6px">Indra</span><br />Utomo Putra Syarif</h1>
-      <p class="role">Staf Palang Merah Indonesia (PMI) Provinsi Sulawesi Selatan<br /><span style="font-weight:500;font-size:9.4pt;color:var(--muted)">Disaster Response · Posko &amp; Camp Management · GIS &amp; Analisis Data</span></p>
+      <h1 class="name"><span>Indra</span><br />Utomo Putra Syarif</h1>
+      <p class="role">Staf Palang Merah Indonesia (PMI) Provinsi Sulawesi Selatan</p>
+      <p class="focus">Disaster Response · Posko &amp; Camp Management · GIS &amp; Analisis Data</p>
       <div class="contacts">
         <span>Sulawesi Selatan, Indonesia</span>
         <a href="tel:+6281241899836">0812-4189-9836</a>
@@ -107,17 +118,17 @@
   </header>
 
   <div class="stats">
-    <div class="stat" style="background:var(--yellow)"><b>10+</b><span>Tahun pengalaman</span></div>
-    <div class="stat" style="background:var(--pink)"><b>40</b><span>Penugasan 2016–2026</span></div>
-    <div class="stat" style="background:var(--blue)"><b>6</b><span>Diklat sebagai pengendali</span></div>
-    <div class="stat" style="background:var(--green)"><b>2</b><span>Sertifikasi BNSP</span></div>
-    <div class="stat" style="background:var(--cream)"><b>7+</b><span>Produk data &amp; web</span></div>
+    <div class="stat"><b>11+</b><span>Tahun pengalaman</span></div>
+    <div class="stat"><b>41</b><span>Penugasan 2016–2026</span></div>
+    <div class="stat"><b>6</b><span>Diklat sebagai pengendali</span></div>
+    <div class="stat"><b>2</b><span>Sertifikasi BNSP pernah diraih</span></div>
+    <div class="stat"><b>9</b><span>Produk data &amp; web</span></div>
   </div>
 
   <main>
     <aside>
       <div class="block">
-        <h2 class="b">Keterampilan</h2>
+        <h2>Keterampilan</h2>
         <div class="skill"><b>Pemetaan &amp; GIS</b><span>QGIS dan JOSM untuk pemetaan wilayah, layanan, dan data spasial kebencanaan</span></div>
         <div class="skill"><b>Pengumpulan Data Digital</b><span>KoBo Collect untuk asesmen dan monitoring lapangan</span></div>
         <div class="skill"><b>Visualisasi Data</b><span>Microsoft Power BI untuk dashboard dan ringkasan data operasional</span></div>
@@ -130,27 +141,29 @@
 
     <section class="main">
       <div class="block">
-        <h2 class="y">Profil Profesional</h2>
-        <p class="lead" style="margin-bottom:5px">Profesional kemanusiaan Palang Merah Indonesia (PMI) Provinsi Sulawesi Selatan dengan pengalaman lebih dari 10 tahun dalam respons bencana, manajemen posko, asesmen kebutuhan, serta distribusi bantuan kemanusiaan. Terlibat aktif dalam operasi tanggap darurat skala kabupaten hingga nasional, meliputi gempa bumi, tsunami, banjir bandang, longsor, kekeringan, serta pandemi COVID-19.</p>
-        <p>Memiliki sertifikasi kompetensi nasional (BNSP) pada skema Operator Posko dan Koordinator Distribusi Bantuan, serta keahlian teknis di bidang pemetaan (GIS), pengelolaan dan analisis data, serta Information Management untuk mendukung pengambilan keputusan operasional berbasis data.</p>
+        <h2>Profil Profesional</h2>
+        <p class="lead">Profesional kemanusiaan Palang Merah Indonesia (PMI) Provinsi Sulawesi Selatan dengan pengalaman lebih dari 10 tahun dalam respons bencana, manajemen posko, asesmen kebutuhan, serta distribusi bantuan kemanusiaan. Terlibat aktif dalam operasi tanggap darurat skala kabupaten hingga nasional, meliputi gempa bumi, tsunami, banjir bandang, longsor, kekeringan, serta pandemi COVID-19.</p>
+        <p>Pernah meraih sertifikasi kompetensi nasional (BNSP) pada skema Operator Posko dan Koordinator Distribusi Bantuan, dengan keahlian teknis di bidang pemetaan (GIS), pengelolaan dan analisis data, serta Information Management untuk mendukung pengambilan keputusan operasional berbasis data.</p>
       </div>
 
       <div class="block">
-        <h2 class="p">Pengalaman</h2>
-        <div class="item-head" style="margin-bottom:8px"><h3 style="font-size:10.6pt">PMI Provinsi Sulawesi Selatan</h3><span class="when">2015 – Sekarang</span></div>
+        <h2>Pengalaman</h2>
+        <div class="item-head employer"><h3>Staf Markas · PMI Provinsi Sulawesi Selatan</h3><span class="when">Mei 2022 – Sekarang</span></div>
         <div class="item">
-          <div class="item-head"><h3>Koordinator Posko</h3><span class="when">2024</span></div>
-          <ul>
-            <li>Respons Kekeringan Provinsi Sulawesi Selatan (2024)</li>
-          </ul>
-          <p>Mengoordinasikan operasional posko, relawan, alur layanan, pengelolaan data, serta pelaporan harian sebagai dasar pengambilan keputusan respons.</p>
+          <div class="item-head"><h3>Koordinator Pusdatin · Respons Kekeringan Sulawesi Selatan</h3><span class="when">2024</span></div>
+          <p>Mengoordinasikan pengelolaan data dan informasi posko, alur layanan, serta pelaporan harian sebagai dasar pengambilan keputusan respons.</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>Tim Asesmen &amp; Distribusi Bantuan</h3><span class="when">2018 – Sekarang</span></div>
+          <div class="item-head"><h3>Staf Administrasi &amp; Organisasi · PMI Kota Palopo</h3><span class="when">2016 – 2018</span></div>
+          <p>Persuratan, arsip, laporan berkala, Juknis/ToR kegiatan, serta perencanaan dan monitoring program ORKOM.</p>
+        </div>
+        <div class="item-head employer"><h3>Penugasan Lapangan sebagai Relawan dan Staf PMI</h3><span class="when">2016 – Sekarang</span></div>
+        <div class="item">
+          <div class="item-head"><h3>Tim Asesmen &amp; Distribusi Bantuan</h3><span class="when">2016 – Sekarang</span></div>
           <p>Melaksanakan asesmen kebutuhan, pengumpulan dan pengolahan data lapangan, serta mendukung distribusi bantuan kemanusiaan di berbagai wilayah terdampak bencana.</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>Pendamping Posko / Petugas Posko</h3><span class="when">2018 – 2025</span></div>
+          <div class="item-head"><h3>Pendamping Posko / Petugas Posko</h3><span class="when">2017 – 2025</span></div>
           <ul>
             <li>Gempa Bumi, Tsunami, dan Likuifaksi Sulawesi Tengah (2018)</li>
             <li>Tanggap Darurat Gempa Bumi Sulawesi Barat (2021)</li>
@@ -159,11 +172,7 @@
           </ul>
           <p>Mendukung pengelolaan posko, pencatatan layanan, serta koordinasi operasional di lapangan.</p>
         </div>
-        <div class="item">
-          <div class="item-head"><h3>Staf Administrasi &amp; Organisasi · PMI Kota Palopo</h3><span class="when">2016 – 2018</span></div>
-          <p>Persuratan, arsip, laporan berkala, Juknis/ToR kegiatan, serta perencanaan dan monitoring program ORKOM.</p>
-        </div>
-        <p style="font-size:8.6pt;margin-top:2px">Rincian 40 penugasan 2016–2026 ada di halaman 3.</p>
+        <p class="hint">Rincian 41 penugasan 2016–2026 ada di halaman 3.</p>
       </div>
     </section>
   </main>
@@ -181,7 +190,7 @@
   <main>
     <aside>
       <div class="block">
-        <h2 class="g">Keahlian Utama</h2>
+        <h2>Keahlian Utama</h2>
         <div class="tag-list">
           <span class="tag">Manajemen Posko &amp; Camp Management</span>
           <span class="tag">Respons Bencana &amp; Kesiapsiagaan</span>
@@ -194,33 +203,33 @@
       </div>
 
       <div class="block">
-        <h2 class="y">Peran Lain</h2>
+        <h2>Peran Lain</h2>
         <div class="skill"><b>Pengendali Diklat &amp; Pelatih</b><span>6 diklat: Pelatihan Dasar KSR (Soppeng, Enrekang, Jeneponto, Palopo, Selayar) dan Pelatihan Operator WASH</span></div>
         <div class="skill"><b>Narasumber &amp; Fasilitator</b><span>4 kegiatan: program CP3, sosialisasi KoBo Collect, Musda FK KSR PT, pemetaan GCDB</span></div>
         <div class="skill"><b>Panitia &amp; Monitoring</b><span>Jumbara PMR nasional dan provinsi, Muskab PMI Luwu, pelatihan pelatih (ToT)</span></div>
       </div>
 
       <div class="block">
-        <h2 class="b">Pendidikan</h2>
+        <h2>Pendidikan</h2>
         <p class="skill"><b>SMA Negeri 5 Kota Palopo</b><span>IPS · 2011 – 2014</span></p>
       </div>
     </aside>
 
-    <section class="main">
+    <section class="main dense">
       <div class="block">
-        <div class="item-head"><h2 class="g">Sertifikasi</h2><span class="when">2018 – 2026</span></div>
+        <h2>Sertifikasi</h2>
         <div class="item">
-          <div class="item-head"><h3>BNSP – Operator Posko Kebencanaan</h3></div>
+          <div class="item-head"><h3>BNSP – Operator Posko Kebencanaan</h3><span class="when">2018, masa berlaku berakhir</span></div>
           <p>Lembaga Sertifikasi Profesi (LSP) BNPB · Tempat Uji Kompetensi (TUK): PMI Provinsi Bali</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>BNSP – Koordinator Distribusi Bantuan Kemanusiaan</h3></div>
+          <div class="item-head"><h3>BNSP – Koordinator Distribusi Bantuan Kemanusiaan</h3><span class="when">2022, masa berlaku berakhir</span></div>
           <p>Lembaga Sertifikasi Profesi (LSP) PMI · Tempat Uji Kompetensi (TUK): Kota Makassar</p>
         </div>
       </div>
 
       <div class="block">
-        <div class="item-head"><h2 class="b">Pelatihan Terpilih</h2><span class="when">2016 – 2026</span></div>
+        <div class="item-head"><h2>Pelatihan Terpilih</h2><span class="when">2015 – 2026</span></div>
         <ul>
           <li>Lokalatih Information Management (IM) Berbasis Skenario – PMI Pusat (2026)</li>
           <li>Disaster Impact Prediction &amp; Return Period Analysis – PMI Pusat, platform Pacmann.io (2024–2025)</li>
@@ -228,32 +237,36 @@
           <li>Sensitisasi Literasi Data &amp; Alur Pelaporan Posko PMI – PMI Pusat (2023)</li>
           <li>Community Engagement and Accountability (CEA) – PMI Pusat (2023)</li>
           <li>Lokalatih Kehumasan Regional Timur – PMI Pusat (2022)</li>
+          <li>Penyegaran dan Magang Posko, kelas posko – PMI Pusat, Banten (2020)</li>
           <li>Emergency Areas &amp; Camp Management – Italian Red Cross (2018)</li>
+          <li>Penyegaran dan Simulasi Logistik &amp; Posko – PMI, Kabupaten Sigi (2018)</li>
         </ul>
         <p class="sub">Pelatihan lainnya</p>
         <ul>
           <li>Training OSM – OpenStreetMap Indonesia</li>
           <li>Pemulasaran Jenazah COVID-19 – ICRC</li>
-          <li>12x Microsoft Learn – Power BI &amp; Data Analytics</li>
+          <li>12x Microsoft Learn – Power BI &amp; Data Analytics (2026)</li>
           <li>Training of Fasilitator – Luwu Utara (2017)</li>
           <li>Pelatihan Spesialisasi Posko – Semarang (2016)</li>
-          <li>Orientasi KSR Dasar – PMI Kota Palopo (2015)</li>
+          <li>Pendidikan dan Pelatihan Dasar KSR – PMI Kota Palopo (2015)</li>
         </ul>
       </div>
 
       <div class="block portfolio">
-        <h2 class="y">Portofolio</h2>
+        <h2>Portofolio</h2>
         <ul>
-          <li><b>Dashboard Operasi Kekeringan PMI</b> (2026) – <a class="link" href="https://www.im-pmisulsel.site/">im-pmisulsel.site</a>; memantau 8.000+ kegiatan distribusi air bersih, 43 juta+ liter, dan 2,5 juta+ penerima manfaat di 126 kabupaten/kota (19 provinsi)</li>
+          <li><b>Dashboard Operasi Kekeringan PMI</b> (2026) – <a class="link" href="https://www.im-pmisulsel.site/">im-pmisulsel.site</a>; memantau 8.500+ kegiatan, 47 juta+ liter air bersih, dan 2,6 juta+ penerima manfaat di 128 kabupaten/kota (20 provinsi)</li>
+          <li><b>RC Style Guide</b> (2026) – <a class="link" href="https://indrautomoputra.github.io/rc-style-guide/">indrautomoputra.github.io/rc-style-guide</a>; panduan gaya UI dan pustaka ikon SVG</li>
+          <li><b>Latih</b> (2026) – <a class="link" href="https://latih.simple-score.web.id/">latih.simple-score.web.id</a>; aplikasi latihan PMR Wira</li>
           <li><b>Jotly</b> (2026) – <a class="link" href="https://jotly.imora.site/">jotly.imora.site</a>; workspace catatan pribadi berbasis web</li>
           <li><b>Simple Score</b> (2025) – <a class="link" href="https://simple-score.web.id">simple-score.web.id</a>; aplikasi skoring &amp; peminjaman (React, Node.js, PostgreSQL)</li>
           <li><b>E-Learning IM Cell PMI</b> (2025) – platform belajar Information Management untuk tim posko</li>
           <li><b>Pemetaan Markas PMI se-Indonesia</b> (2024) – kontribusi OpenStreetMap, dashboard Power BI</li>
-          <li><b>Dashboard Pelatihan PMI Provinsi Sulsel</b> (2023) – monitoring Diklat KSR berbasis Google Sites</li>
+          <li><b>Dashboard Pelatihan PMI Provinsi Sulsel</b> (2023–2024) – monitoring Diklat KSR berbasis Google Sites</li>
           <li><b>Infografis Layanan Kekeringan Sulsel</b> (2023) – cakupan, personel, dan bantuan operasi</li>
           <li>Peta layanan respons bencana, infografis statis &amp; dinamis, dan laporan perkembangan layanan kebencanaan</li>
         </ul>
-        <p style="margin-top:5px">Tautan lengkap: <a class="link" href="https://imora.site/#portofolio">imora.site/#portofolio</a></p>
+        <p class="hint">Tautan lengkap: <a class="link" href="https://imora.site/#portofolio">imora.site/#portofolio</a></p>
       </div>
     </section>
   </main>
@@ -269,57 +282,58 @@
   <div class="mini"><b>Indra</b><span>Staf PMI Provinsi Sulawesi Selatan</span></div>
 
   <div class="history">
-    <h2 class="p">Riwayat Penugasan</h2>
-    <p class="note">40 penugasan PMI, 2016 – Agustus 2026: respons bencana, monitoring, pelatihan KSR, dan data &amp; informasi.</p>
-    <table>
+    <h2>Riwayat Penugasan</h2>
+    <p class="hint">41 penugasan PMI, 2016 – Oktober 2026: respons bencana, monitoring, pelatihan KSR, dan data &amp; informasi.</p>
+    <div class="table-wrap"><table>
       <thead><tr><th>Tanggal</th><th>Penugasan</th><th>Peran</th></tr></thead>
       <tbody>
         <tr class="year"><td colspan="3"><b>2026</b></td></tr>
+        <tr><td>18–22 Okt</td><td>Monitoring dan asesmen lanjutan operasi kemanusiaan dampak El Niño Provinsi Sulawesi Selatan</td><td>Tim Monitoring / IM</td></tr>
         <tr><td>26–27 Agu</td><td>Mobilisasi peralatan WASH untuk respons Gempa NTT</td><td>Tenaga Teknis</td></tr>
         <tr><td>8–12 Jul</td><td>Lomba Patonro Wira dan Madya se-Sulawesi Selatan</td><td>Juri</td></tr>
-        <tr><td>25 Mei – 7 Jun</td><td>Lokalatih Information Management (IM) berbasis skenario</td><td>Peserta</td></tr>
 
         <tr class="year"><td colspan="3"><b>2025</b></td></tr>
         <tr><td>6–9 Nov</td><td>Lokalatih penerapan kurikulum 70 jam Pelatihan Dasar KSR</td><td>Panitia</td></tr>
 
         <tr class="year"><td colspan="3"><b>2024</b></td></tr>
-        <tr><td>15–25 Nov</td><td>Pemetaan kapasitas fisik PMI nasional – Global Crisis Data Bank (GCDB)</td><td>Fasilitator</td></tr>
-        <tr><td>14–19 Nov</td><td>Pelatihan Pelatih (Trainer) PMI Provinsi Sulawesi Selatan</td><td>Panitia</td></tr>
-        <tr><td>11–15 Nov</td><td>Posko Kekeringan Sulawesi Selatan 2024</td><td>Koordinator Data dan Informasi</td></tr>
+        <tr><td>14–19 Des</td><td>Pelatihan Pelatih (Trainer) PMI Provinsi Sulawesi Selatan</td><td>Panitia</td></tr>
+        <tr><td>15 Nov – 3 Des</td><td>Pemetaan kapasitas fisik PMI nasional – Global Crisis Data Bank (GCDB)</td><td>Fasilitator</td></tr>
+        <tr><td>11 Okt – 15 Nov</td><td>Posko Kekeringan Sulawesi Selatan 2024</td><td>Koordinator Pusdatin</td></tr>
 
         <tr class="year"><td colspan="3"><b>2023</b></td></tr>
         <tr><td>19–27 Nov</td><td>Pelatihan Dasar KSR PMI Unit Markas Kabupaten Selayar</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
-        <tr><td>25–29 Sep</td><td>Orientasi Community Engagement and Accountability (CEA)</td><td>Peserta</td></tr>
-        <tr><td>25–29 Agu</td><td>Sensitisasi literasi data dan alur pelaporan posko PMI dalam kesiapsiagaan dan respons</td><td>Peserta</td></tr>
-        <tr><td>2–10 Jul</td><td>Jumbara PMR Tingkat Nasional IX</td><td>Tim Monitoring</td></tr>
-        <tr><td>11–15 Jun</td><td>Lokalatih SIG</td><td>Peserta</td></tr>
+        <tr><td>22 Okt</td><td>Layanan kesehatan lapangan Hari Jadi Kemenhub</td><td>Kru Ambulans</td></tr>
+        <tr><td>2–10 Jul</td><td>Jumbara PMR Tingkat Nasional IX</td><td>Peninjau</td></tr>
         <tr><td>12–18 Mei</td><td>Jumpa Bakti Gembira (Jumbara) IX Tingkat Provinsi Sulawesi Selatan</td><td>Panitia</td></tr>
         <tr><td>13–15 Apr</td><td>Tim Kesehatan Lapangan Liga Futsal Tingkat Provinsi Sulawesi Selatan</td><td>Kru Ambulans</td></tr>
-        <tr><td>26 Feb</td><td>Musyawarah Kabupaten (Muskab) PMI Kabupaten Luwu</td><td>Tim Monitoring</td></tr>
+        <tr><td>25–26 Feb</td><td>Musyawarah Kabupaten (Muskab) PMI Kabupaten Luwu</td><td>Tim Monitoring</td></tr>
         <tr><td>18–28 Jan</td><td>Pelatihan Dasar KSR PMI Unit Markas Kota Palopo</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
 
         <tr class="year"><td colspan="3"><b>2022</b></td></tr>
         <tr><td>26–29 Des</td><td>Distribusi bantuan korban banjir Kabupaten Wajo</td><td>Petugas Distribusi</td></tr>
         <tr><td>10–16 Nov</td><td>Monitoring pelaksanaan penanganan COVID-19 di Kabupaten Toraja Utara dan Kota Palopo</td><td>Supervisor</td></tr>
         <tr><td>24–31 Okt</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Jeneponto</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
-        <tr><td>18–22 Okt</td><td>Monitoring dan asesmen lanjutan operasi kemanusiaan dampak El Niño Provinsi Sulawesi Selatan</td><td>Tim Monitoring / IM</td></tr>
         <tr><td>10–16 Okt</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Enrekang</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
         <tr><td>24–30 Sep</td><td>Pelatihan operator produksi air minum dan distribusi (WASH) PMI Provinsi Sulawesi Selatan</td><td>Pengendali Diklat</td></tr>
-        <tr><td>22–25 Agu</td><td>Lokalatih Kehumasan Regional Timur – PMI Pusat</td><td>Peserta</td></tr>
-        <tr><td>22 Jul</td><td>Musyawarah Daerah Forum Komunikasi KSR PMI Unit Perguruan Tinggi se-Sulawesi Selatan</td><td>Asisten Fasilitator</td></tr>
+        <tr><td>22–23 Jul</td><td>Musyawarah Daerah Forum Komunikasi KSR PMI Unit Perguruan Tinggi se-Sulawesi Selatan</td><td>Asisten Fasilitator</td></tr>
         <tr><td>20 Jul</td><td>Sosialisasi formulir respons pelayanan PMI berbasis KoBo Collect</td><td>Narasumber</td></tr>
-        <tr><td>22–27 Jun</td><td>Survei baseline program CP3</td><td>Petugas IT</td></tr>
+        <tr><td>22–27 Jun</td><td>Survei baseline program CP3</td><td>IT Support</td></tr>
         <tr><td>13 Jun</td><td>Peresmian desa sasaran serta pengukuhan relawan markas dan Komite Desa program CP3</td><td>Narasumber</td></tr>
 
         <tr class="year"><td colspan="3"><b>2021</b></td></tr>
-        <tr><td>9–21 Des</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Soppeng</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
+        <tr><td>9–12 Des</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Soppeng</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
         <tr><td>11–13 Nov</td><td>Tim medis lapangan dan layanan ambulans</td><td>Kru Ambulans</td></tr>
         <tr><td>6 Nov</td><td>Tim medis lapangan dan layanan ambulans</td><td>Kru Ambulans</td></tr>
         <tr><td>20–26 Okt</td><td>Pelatihan distribusi bantuan PMI Kota Makassar</td><td>Panitia dan Asisten Pelatih</td></tr>
 
-        <tr class="year"><td colspan="3"><b>Lainnya</b> <span style="font-size:7.6pt;color:var(--muted);font-weight:500">tanggal tidak tercatat lengkap</span></td></tr>
+        <tr class="year"><td colspan="3"><b>Lainnya</b> <span>tanggal tidak tercatat lengkap</span></td></tr>
         <tr><td>2024/2025</td><td>Respons banjir bandang Kabupaten Luwu</td><td>Pendamping Posko</td></tr>
+        <tr><td>Nov 2021</td><td>Respons longsor Kota Palopo</td><td>Pendamping Posko</td></tr>
+        <tr><td>Agu 2021</td><td>Respons banjir Kabupaten Luwu</td><td>Relief Distribusi</td></tr>
+        <tr><td>Jul 2021</td><td>Respons banjir bandang Jeneponto</td><td>Pendamping Posko</td></tr>
+        <tr><td>Jun 2021</td><td>Respons banjir Kota Palopo</td><td>Relief Distribusi</td></tr>
         <tr><td>2021</td><td>Tanggap darurat gempa bumi Sulawesi Barat</td><td>Pendamping Posko</td></tr>
+        <tr><td>2020</td><td>Respons COVID-19</td><td>Petugas Posko</td></tr>
         <tr><td>2020</td><td>Respons banjir bandang Luwu Utara (Masamba)</td><td>Pendamping Posko</td></tr>
         <tr><td>2018</td><td>Gempa bumi, tsunami, dan likuifaksi Sulawesi Tengah (Palu)</td><td>Pusdatin</td></tr>
         <tr><td>2018</td><td>KLB keracunan makanan, Kec. Sendana, Palopo</td><td>Asesmen</td></tr>
@@ -328,7 +342,7 @@
         <tr><td>2016</td><td>Banjir Marobo, Palopo</td><td>Asesmen</td></tr>
         <tr><td>2016</td><td>Bentrok sengketa lahan, Kel. Sampoddo, Palopo</td><td>Tim Medis</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <footer>
