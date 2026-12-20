@@ -32,6 +32,7 @@ Scripts load as plain globals in this order (`index.html` bottom): Motion (self-
 - Static HTML text uses `data-i18n="key.path"`; the original Indonesian text is cached in `data-i18n-id` on first switch.
 - Product type labels translate via `en.types[type]`.
 - Products are translated **by array index** (`en.products[i]` ↔ `products[i]`), and skill group names by their Indonesian key (`en.skillGroups["GIS & Pemetaan"]`). Reordering/adding items in `portfolio-data.js` requires the matching change in `i18n.js`.
+- Product previews are static files in `assets/previews/` (800px wide WebP screenshots of the top of the page, named by `img`), not live embeds: retake them when a product changes.
 - `en.certs` replaces the whole `certs` list in EN mode.
 
 ### Look

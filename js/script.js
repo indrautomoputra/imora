@@ -61,6 +61,7 @@ function renderProducts() {
       : "";
     return `<article class="card">
       <div class="meta"><span>${tr(`types.${p.type}`) || p.type}</span><span>${p.year}</span></div>
+      <img src="assets/previews/${p.img}" alt="" width="800" height="450" loading="lazy" />
       <h3>${name}</h3>
       <p>${tr(`products.${i}.desc`) || p.desc}</p>
       ${links}${cta}

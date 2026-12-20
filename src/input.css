@@ -99,9 +99,12 @@ main, footer { position: relative; }
 #portofolio .pin { flex-direction: column; justify-content: center; gap: clamp(1rem, 3vh, 2rem); padding: 5rem 1.5rem 1rem; }
 .carousel-head { text-align: center; text-wrap: balance; }
 #portofolio h2 { margin-bottom: 0.5rem; }
-#products-container { position: relative; width: min(80vw, 25rem); height: min(27rem, 100svh - 15rem); transform-style: preserve-3d; }
-.card { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1.6rem; overflow-y: auto; }
-.card .meta { display: flex; justify-content: space-between; color: var(--accent); font-weight: 600; text-transform: capitalize; margin-bottom: auto; }
+#products-container { position: relative; width: min(80vw, 25rem); height: min(33rem, 100svh - 15rem); transform-style: preserve-3d; }
+.card { position: absolute; inset: 0; background: rgba(4, 24, 27, 0.97); display: flex; flex-direction: column; padding: 1.6rem; overflow-y: auto; }
+/* the preview takes the space the text leaves, so the text only scrolls when the card is really short */
+.card img { width: 100%; height: 0; flex: 1 0 5rem; object-fit: cover; object-position: left top; border-radius: 12px; }
+.card img[src$=".svg"] { flex: none; height: auto; aspect-ratio: 3 / 2; object-fit: contain; object-position: center; padding: 1.5rem; background: #fff; }
+.card .meta { display: flex; justify-content: space-between; color: var(--accent); font-weight: 600; text-transform: capitalize; margin-bottom: 0.8rem; }
 .card h3 { font-size: 1.3rem; line-height: 1.3; margin: 1rem 0 0.7rem; }
 .card > p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
 .card .btn { align-self: flex-start; margin-top: 1.1rem; flex: none; }
@@ -141,6 +144,29 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   #products-container { height: min(32rem, 100svh - 15.6rem); }
   .card { padding: 1.3rem; }
 }
+/* Desktop: preview beside the text, so its 4:3 shape does not depend on the window height */
+@media (min-width: 900px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
+  #products-container { width: 48rem; height: min(26rem, 100svh - 15rem); }
+  .card { justify-content: safe center; padding: 1.1rem 1.6rem 1.1rem 26.2rem; }
+  .card h3 { margin: 0.6rem 0 0.5rem; }
+  .card .links-label { margin: 0.5rem 0 0.35rem; }
+  .card .tags { gap: 0.3rem; }
+  .card img, .card img[src$=".svg"] { position: absolute; left: 1.6rem; top: 50%; width: 23rem; aspect-ratio: 4 / 3; height: auto; transform: translateY(-50%); }
+}
+/* Short laptop windows and small phones: the panel with numbers must fit, a pinned panel cannot be scrolled */
+@media (max-height: 740px) and (min-width: 640px) {
+  .panel { max-width: 40rem; }
+  .nums { grid-template-columns: repeat(3, 1fr); }
+  .num { font-size: 1.4rem; }
+}
+@media (max-height: 740px) and (max-width: 639px) {
+  .panel { padding: 1rem; }
+  .panel h2 { font-size: 1.2rem; margin: 0.3rem 0; }
+  .panel p { font-size: 0.92rem; line-height: 1.4; }
+  .nums { gap: 0.35rem; margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.35; }
+  .nums > div { padding-top: 0.35rem; }
+  .num { font-size: 1.1rem; }
+}
 /* Short screens (landscape phones): keep the pinned panels inside the viewport */
 @media (max-height: 560px) {
   .panel { max-width: 40rem; padding: 1.25rem 1.5rem; }
@@ -152,6 +178,8 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   #portofolio .pin { padding-top: 4.5rem; }
   #portofolio .carousel-head { display: none; }
   #products-container { height: calc(100svh - 6rem); }
+  .card img { display: none; }
+  .card .meta { margin-bottom: auto; }
 }
 
 /* Elements that Motion reveals start hidden, but only when JS runs and motion is allowed
@@ -169,6 +197,6 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .pin { position: relative; }
   #portofolio .pin { height: auto; padding: 5rem 1.5rem; }
   #products-container { width: 100%; max-width: 71rem; height: auto; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
-  .card { position: static; min-height: 20rem; }
+  .card { position: static; min-height: 28rem; }
   #motion-toggle { display: none; }
 }
