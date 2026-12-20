@@ -21,12 +21,12 @@ const en = {
   motion: { pause: "Pause motion", play: "Play motion" },
   sections: {
     keahlian: "Skills",
-    sertifikat: "Certifications",
+    sertifikat: "Certifications & Training",
     portofolio: "Portfolio",
     kontak: "Get in Touch"
   },
   keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
-  sertifikatSub: "National & international trainings and certifications.",
+  sertifikatSub: "2 competency certifications and 13 selected trainings out of 20+ completed.",
   portofolioSub: "9 products - dashboards, infographics, mapping, web apps, e-learning, and a style guide.",
   kontakSub: "For collaboration, further information, or humanitarian data needs.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
@@ -47,21 +47,25 @@ const en = {
     "Web Development": "Web Development"
   },
   certs: [
-    "BNSP - Disaster Command Post Operator (2018, expired)",
-    "BNSP - Humanitarian Aid Distribution Coordinator (2022, expired)",
-    "GIS Training - PMI Pusat",
-    "Emergency Areas & Camp Management - Italian Red Cross",
-    "CEA Orientation - PMI Pusat",
-    "Disaster Impact Prediction - PMI Pusat (Pacmann.io)",
-    "OSM Training - OpenStreetMap Indonesia",
-    "Information Management Training - PMI Pusat",
-    "ICRC - COVID-19 Corpse Management",
-    "12x Microsoft Learn - Power BI & Data Analytics (2026)",
-    "Command Post Refresher and Internship - PMI Pusat, Banten (2020)",
-    "Logistics & Command Post Simulation - PMI, Sigi (2018)",
-    "Training of Facilitators - PMI (2017)",
-    "Command Post Specialization Training - PMI (2016)",
-    "Basic KSR Education and Training - PMI Palopo (2015)"
+    { title: "Competency Certifications (BNSP)", items: [
+      "Humanitarian Aid Distribution Coordinator (2022, expired)",
+      "Disaster Command Post Operator (2018, expired)"
+    ] },
+    { title: "Training", items: [
+      "Information Management Training - PMI Pusat (2026)",
+      "12x Microsoft Learn - Power BI & Data Analytics (2026)",
+      "Disaster Impact Prediction - PMI Pusat, Pacmann.io (2024–2025)",
+      "GIS Training - PMI Pusat (2023)",
+      "CEA Orientation - PMI Pusat (2023)",
+      "Online Workshop on Handling COVID-19 Deaths - ICRC & HFI (2020)",
+      "Command Post Refresher and Internship - PMI Pusat, Banten (2020)",
+      "Emergency Areas & Camp Management - Italian Red Cross (2018)",
+      "Logistics & Command Post Simulation - PMI, Sigi (2018)",
+      "Training of Facilitators - PMI North Luwu (2017)",
+      "Command Post Specialization Training - PMI, Semarang (2016)",
+      "Basic KSR Education and Training - PMI Palopo (2015)",
+      "OSM Training - OpenStreetMap Indonesia"
+    ] }
   ],
   products: [
     { name: "PMI South Sulawesi Training Dashboard", desc: "Google Sites-based dashboard monitoring KSR PMI training across South Sulawesi." },

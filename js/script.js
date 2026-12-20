@@ -41,8 +41,9 @@ function renderSkills() {
 }
 
 function renderCerts() {
-  document.getElementById("cert-badges").innerHTML = (tr("certs") || certs).map(c =>
-    `<li class="tile"><i class="fas fa-award" aria-hidden="true"></i><span>${c}</span></li>`
+  document.getElementById("cert-badges").innerHTML = (tr("certs") || certs).map(g =>
+    `<div><h3>${g.title}</h3>
+      <ul>${g.items.map(c => `<li class="tile"><i class="fas fa-award" aria-hidden="true"></i><span>${c}</span></li>`).join("")}</ul></div>`
   ).join("");
 }
 

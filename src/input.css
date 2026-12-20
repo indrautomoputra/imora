@@ -91,7 +91,8 @@ main, footer { position: relative; }
 #skills-groups ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.8rem 1.25rem; }
 #skills-groups li { display: flex; align-items: center; gap: 0.75rem; }
 #skills-groups i, #cert-badges i, .contacts i { color: var(--accent); width: 1.4em; text-align: center; flex: none; }
-#cert-badges { display: grid; gap: 0.8rem; margin-top: 2.5rem; perspective: 1100px; }
+#cert-badges { display: grid; gap: 2rem; margin-top: 2.5rem; perspective: 1100px; }
+#cert-badges ul { display: grid; gap: 0.8rem; margin-top: 1rem; }
 #cert-badges li { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.9rem 1.2rem; border-radius: 16px; }
 
 /* ---------- Portfolio carousel (cards are placed by js/scene.js) ---------- */
@@ -121,7 +122,7 @@ footer { border-top: 1px solid var(--edge); padding: 1.5rem 0; background: rgba(
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); }
 
 @media (min-width: 640px) {
-  #cert-badges { grid-template-columns: 1fr 1fr; }
+  #cert-badges ul { grid-template-columns: 1fr 1fr; }
   #stats-container { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 900px) {

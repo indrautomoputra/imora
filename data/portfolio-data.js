@@ -43,21 +43,25 @@ const profile = {
 };
 
 const certs = [
-  "BNSP - Operator Posko Kebencanaan (2018, masa berlaku berakhir)",
-  "BNSP - Koordinator Distribusi Bantuan Kemanusiaan (2022, masa berlaku berakhir)",
-  "Lokalatih GIS - PMI Pusat",
-  "Emergency Areas & Camp Management - Italian Red Cross",
-  "Orientasi CEA - PMI Pusat",
-  "Disaster Impact Prediction - PMI Pusat (Pacmann.io)",
-  "Training OSM - OpenStreetMap Indonesia",
-  "Lokalatih Information Management - PMI Pusat",
-  "ICRC - Pemulasaran Jenazah Covid-19",
-  "12x Microsoft Learn - Power BI & Data Analytics (2026)",
-  "Penyegaran dan Magang Posko - PMI Pusat, Banten (2020)",
-  "Simulasi Logistik & Posko - PMI, Sigi (2018)",
-  "Training of Fasilitator - PMI (2017)",
-  "Pelatihan Spesialisasi Posko - PMI (2016)",
-  "Pendidikan dan Pelatihan Dasar KSR - PMI Kota Palopo (2015)"
+  { title: "Sertifikasi Kompetensi (BNSP)", items: [
+    "Koordinator Distribusi Bantuan Kemanusiaan (2022, masa berlaku berakhir)",
+    "Operator Posko Kebencanaan (2018, masa berlaku berakhir)"
+  ] },
+  { title: "Pelatihan", items: [
+    "Lokalatih Information Management - PMI Pusat (2026)",
+    "12x Microsoft Learn - Power BI & Data Analytics (2026)",
+    "Disaster Impact Prediction - PMI Pusat, Pacmann.io (2024–2025)",
+    "Lokalatih GIS - PMI Pusat (2023)",
+    "Orientasi CEA - PMI Pusat (2023)",
+    "Lokakarya Daring Pemulasaran Jenazah Covid-19 - ICRC & HFI (2020)",
+    "Penyegaran dan Magang Posko - PMI Pusat, Banten (2020)",
+    "Emergency Areas & Camp Management - Italian Red Cross (2018)",
+    "Simulasi Logistik & Posko - PMI, Sigi (2018)",
+    "Training of Fasilitator - PMI Luwu Utara (2017)",
+    "Pelatihan Spesialisasi Posko - PMI, Semarang (2016)",
+    "Pendidikan dan Pelatihan Dasar KSR - PMI Kota Palopo (2015)",
+    "Training OSM - OpenStreetMap Indonesia"
+  ] }
 ];
 
 const products = [
