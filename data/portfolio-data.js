@@ -3,7 +3,7 @@ const profile = {
     { label: "Tahun Pengalaman", value: "11+" },
     { label: "Penugasan", value: "41+" },
     { label: "Pelatihan", value: "20+" },
-    { label: "Produk", value: "9" }
+    { label: "Produk", value: "11" }
   ],
   // Quick facts in the About section; en.facts translates them by index
   facts: [
@@ -82,5 +82,7 @@ const products = [
   { name: "Dashboard Operasi Kekeringan PMI 2026", img: "kekeringan.webp", year: 2026, url: "https://www.im-pmisulsel.site/", type: "dashboard", desc: "Dashboard interaktif operasi kekeringan PMI se-Indonesia tahun 2026: 8.500+ kegiatan, 47 juta+ liter air bersih, dan 2,6 juta+ penerima manfaat di 128 kabupaten/kota, 20 provinsi." },
   { name: "Jotly", img: "jotly.webp", year: 2026, url: "https://jotly.imora.site/", type: "aplikasi", desc: "Workspace pribadi berbasis web untuk mencatat dan mengatur pekerjaan di satu tempat." },
   { name: "Latih", img: "latih.webp", year: 2026, url: "https://latih.simple-score.web.id/", type: "aplikasi", desc: "Aplikasi latihan PMR Wira menuju BAKKO 2027: kuis dan try-out dengan pembahasan, penilaian praktik, dan pemantauan kesiapan peserta." },
-  { name: "RC Style Guide", img: "rc-style-guide.webp", year: 2026, url: "https://indrautomoputra.github.io/rc-style-guide/", type: "panduan", desc: "Panduan gaya UI publik yang siap dipakai AI: token desain, komponen siap salin, serta pustaka ikon SVG antarmuka dan kemanusiaan." }
+  { name: "RC Style Guide", img: "rc-style-guide.webp", year: 2026, url: "https://indrautomoputra.github.io/rc-style-guide/", type: "panduan", desc: "Panduan gaya UI publik yang siap dipakai AI: token desain, komponen siap salin, serta pustaka ikon SVG antarmuka dan kemanusiaan." },
+  { name: "ENA Toolkit", img: "ena-toolkit.webp", year: 2026, url: "https://indrautomoputra.github.io/ENA_toolkit/", type: "aplikasi", desc: "Alat bantu asesmen kebutuhan darurat (ENA) langkah demi langkah untuk pelatihan PMI: dari tujuan, data, analisis, hingga laporan siap cetak." },
+  { name: "AIOT IMORA", img: "aiot-imora.webp", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." }
 ];

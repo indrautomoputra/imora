@@ -27,7 +27,7 @@ const en = {
   },
   keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
   sertifikatSub: "2 competency certifications and 13 selected trainings out of 20+ completed.",
-  portofolioSub: "9 products - dashboards, infographics, mapping, web apps, e-learning, and a style guide.",
+  portofolioSub: "11 products - dashboards, infographics, mapping, web apps, e-learning, a style guide, and a Windows tool.",
   kontakSub: "For collaboration, further information, or humanitarian data needs.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
   tentangTitle: "About Me",
@@ -76,7 +76,9 @@ const en = {
     { name: "PMI Drought Operation Dashboard 2026", desc: "Interactive dashboard for PMI's nationwide drought response in 2026: 8,500+ activities, 47+ million liters of clean water, and 2.6+ million beneficiaries across 128 districts/cities in 20 provinces." },
     { name: "Jotly", desc: "Web-based personal workspace for taking notes and organizing work in one place." },
     { name: "Latih", desc: "Training app for PMR Wira (senior Red Cross Youth) preparing for BAKKO 2027: quizzes and try-outs with explanations, practical scoring, and readiness tracking." },
-    { name: "RC Style Guide", desc: "Public, AI-ready UI style guide: design tokens, copy-paste components, and an SVG icon library for interfaces and humanitarian work." }
+    { name: "RC Style Guide", desc: "Public, AI-ready UI style guide: design tokens, copy-paste components, and an SVG icon library for interfaces and humanitarian work." },
+    { name: "ENA Toolkit", desc: "Step-by-step Emergency Needs Assessment (ENA) helper for PMI training: from objectives, data, and analysis to a print-ready report." },
+    { name: "AIOT IMORA", desc: "One-run Windows tool for setting up a laptop: install many apps at once, remove bloatware, apply optimizations, and manage Windows updates." }
   ],
   types: {
     infografis: "infographic",
