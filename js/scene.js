@@ -173,7 +173,7 @@ function initScene() {
       c.style.transform = `translateX(${d * 82}%) translateZ(${-far * 190}px) rotateY(${clamp(d, -2, 2) * -32}deg)`;
       c.style.opacity = clamp(1.15 - far * .42);
       c.style.zIndex = 50 - Math.round(far * 5);
-      c.style.pointerEvents = far < .5 ? "" : "none";
+      c.style.pointerEvents = i === Math.round(at) ? "auto" : "none";
     });
   }
 

@@ -99,7 +99,7 @@ main, footer { position: relative; }
 #portofolio .pin { flex-direction: column; justify-content: center; gap: clamp(1rem, 3vh, 2rem); padding: 5rem 1.5rem 1rem; }
 .carousel-head { text-align: center; text-wrap: balance; }
 #portofolio h2 { margin-bottom: 0.5rem; }
-#products-container { position: relative; width: min(80vw, 25rem); height: min(33rem, 100svh - 15rem); transform-style: preserve-3d; }
+#products-container { pointer-events: none; position: relative; width: min(80vw, 25rem); height: min(33rem, 100svh - 15rem); transform-style: preserve-3d; }
 .card { position: absolute; inset: 0; background: rgba(4, 24, 27, 0.97); display: flex; flex-direction: column; padding: 1.6rem; overflow-y: auto; }
 /* the preview takes the space the text leaves, so the text only scrolls when the card is really short */
 .card img { width: 100%; height: 0; flex: 1 0 5rem; object-fit: cover; object-position: left top; border-radius: 12px; }
