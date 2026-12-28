@@ -3,7 +3,7 @@ const profile = {
     { label: "Tahun Pengalaman", value: "11+" },
     { label: "Penugasan", value: "41+" },
     { label: "Pelatihan", value: "20+" },
-    { label: "Produk", value: "11" }
+    { label: "Produk", value: "12" }
   ],
   // Quick facts in the About section; en.facts translates them by index
   facts: [
@@ -84,5 +84,6 @@ const products = [
   { name: "Latih", img: "latih.webp", year: 2026, url: "https://latih.simple-score.web.id/", type: "aplikasi", desc: "Aplikasi latihan PMR Wira menuju BAKKO 2027: kuis dan try-out dengan pembahasan, penilaian praktik, dan pemantauan kesiapan peserta." },
   { name: "RC Style Guide", img: "rc-style-guide.webp", year: 2026, url: "https://indrautomoputra.github.io/rc-style-guide/", type: "panduan", desc: "Panduan gaya UI publik yang siap dipakai AI: token desain, komponen siap salin, serta pustaka ikon SVG antarmuka dan kemanusiaan." },
   { name: "ENA Toolkit", img: "ena-toolkit.webp", year: 2026, url: "https://indrautomoputra.github.io/ENA_toolkit/", type: "aplikasi", desc: "Alat bantu asesmen kebutuhan darurat (ENA) langkah demi langkah untuk pelatihan PMI: dari tujuan, data, analisis, hingga laporan siap cetak." },
-  { name: "AIOT IMORA", img: "aiot-imora.webp", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." }
+  { name: "AIOT IMORA", img: "aiot-imora.webp", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." },
+  { name: "EOC PMI Sulawesi Selatan", img: "eoc.webp", year: 2026, url: "https://eoc.im-pmisulsel.site/", type: "aplikasi", desc: "Aplikasi laporan situasi bencana PMI se-Sulawesi Selatan: lapor dari HP meski tanpa sinyal, pengesahan oleh posko provinsi, serta dashboard dan rekap otomatis. Perlu akun." }
 ];
