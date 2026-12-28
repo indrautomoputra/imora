@@ -27,7 +27,7 @@ const en = {
   },
   keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
   sertifikatSub: "2 competency certifications and 13 selected trainings out of 20+ completed.",
-  portofolioSub: "11 products - dashboards, infographics, mapping, web apps, e-learning, a style guide, and a Windows tool.",
+  portofolioSub: "12 products - dashboards, infographics, mapping, web apps, e-learning, a style guide, and a Windows tool.",
   kontakSub: "For collaboration, further information, or humanitarian data needs.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
   tentangTitle: "About Me",
@@ -78,7 +78,8 @@ const en = {
     { name: "Latih", desc: "Training app for PMR Wira (senior Red Cross Youth) preparing for BAKKO 2027: quizzes and try-outs with explanations, practical scoring, and readiness tracking." },
     { name: "RC Style Guide", desc: "Public, AI-ready UI style guide: design tokens, copy-paste components, and an SVG icon library for interfaces and humanitarian work." },
     { name: "ENA Toolkit", desc: "Step-by-step Emergency Needs Assessment (ENA) helper for PMI training: from objectives, data, and analysis to a print-ready report." },
-    { name: "AIOT IMORA", desc: "One-run Windows tool for setting up a laptop: install many apps at once, remove bloatware, apply optimizations, and manage Windows updates." }
+    { name: "AIOT IMORA", desc: "One-run Windows tool for setting up a laptop: install many apps at once, remove bloatware, apply optimizations, and manage Windows updates." },
+    { name: "PMI South Sulawesi EOC", desc: "Disaster situation reporting app for PMI across South Sulawesi: report from a phone even without signal, approval by the provincial command post, and automatic dashboards and recaps. Account required." }
   ],
   types: {
     infografis: "infographic",
