@@ -92,7 +92,7 @@ function switchLang() {
   applyLang();
 }
 
-// ---------- Player: steps through the projects, TRACK_SECONDS each ----------
+// ---------- Player: steps through the projects, each as long as its song or TRACK_SECONDS ----------
 const TRACK_SECONDS = 14;
 const now = document.getElementById("now");
 let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
@@ -102,7 +102,7 @@ const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelum
   light: "Pakai tema terang", dark: "Pakai tema gelap", musicOn: "Nyalakan musik", musicOff: "Matikan musik" };
 const label = key => tr(`labels.${key}`) || labelsId[key];
 const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
-const clock = s => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 function showTrack() {
   const p = products[track];
@@ -135,9 +135,9 @@ function showState() {
 }
 
 function showTime() {
-  const part = elapsed / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
-  document.documentElement.style.setProperty("--p", part);
-  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(TRACK_SECONDS)}`; });
+  const length = trackLength(), part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
+  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
   const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
   if (line.classList.contains("on")) return;
   [...lines].forEach(l => l.classList.toggle("on", l === line));
@@ -147,7 +147,9 @@ function showTime() {
 function go(i) {
   track = (i + products.length) % products.length;
   elapsed = 0;
+  loadSong();
   showTrack();
+  syncMusic();
   document.querySelector(".now-body").scrollTop = 0;
 }
 
@@ -158,24 +160,38 @@ function setPlaying(on) {
   syncMusic();
 }
 
-// ---------- Background music: the MP3 set in data/portfolio-data.js ----------
-let audio = null;
-if (music.src) {
-  audio = new Audio(music.src);
-  audio.loop = true;
-  audio.volume = 0.35;
-  audio.onplay = audio.onpause = () => document.documentElement.classList.toggle("music", !audio.paused);
-  audio.onerror = dropMusic;
-  all(".song", el => {
-    el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
-    el.querySelector("strong").textContent = music.title;
-    el.querySelector(".names span").textContent = music.artist;
-  });
-} else dropMusic();
+// ---------- Music: each project has its own song (`songs` in data/portfolio-data.js) and lasts as long as it ----------
+const audio = new Audio(), hasMusic = Object.values(songs).some(s => s.src);
+let song = null; // the song of the current project; without one the project lasts TRACK_SECONDS
+audio.volume = 0.35;
+audio.onplay = audio.onpause = audio.onvolumechange = () => document.documentElement.classList.toggle("music", !audio.paused && !audio.muted);
+audio.onended = () => go(track + 1);
+audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); }; // file missing: go on without it
+all(".song", el => {
+  el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
+});
+all("[data-act=music]", el => { el.hidden = !hasMusic; });
 
+function loadSong() {
+  const s = songs[products[track].name];
+  song = s && s.src ? s : null;
+  if (song) audio.src = song.src; else { audio.pause(); audio.removeAttribute("src"); }
+  showSong();
+}
+function showSong() {
+  all(".song", el => {
+    el.hidden = !song;
+    if (!song) return;
+    el.querySelector("strong").textContent = song.title;
+    el.querySelector(".names span").textContent = song.artist;
+  });
+}
+function trackLength() { return song && audio.duration || TRACK_SECONDS; }
+
+// Turning music off only mutes it, so the song keeps the time
 function syncMusic() {
-  if (!audio) return;
-  if (playing && musicOn) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
+  audio.muted = !musicOn;
+  if (playing && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
   else audio.pause();
 }
 
@@ -183,13 +199,6 @@ function syncMusic() {
 function waitForClick() {
   setPlaying(false);
   document.addEventListener("click", () => { if (!playing && musicOn) setPlaying(true); }, { once: true });
-}
-
-// No song set, or the file is missing: the projects play without music
-function dropMusic() {
-  audio = null;
-  document.documentElement.classList.remove("music");
-  all(".song, [data-act=music]", el => { el.hidden = true; });
 }
 
 function toggleMusic() {
@@ -214,9 +223,9 @@ function closeNow() { now.close(); }
 
 function tick(t) {
   if (!playing) return;
-  elapsed += Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
+  elapsed = song ? audio.currentTime : elapsed + Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
   lastFrame = t;
-  if (elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
+  if (!song && elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
   requestAnimationFrame(tick);
 }
 
@@ -252,6 +261,7 @@ function markMenu() {
 addEventListener("scroll", markMenu, { passive: true });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+loadSong();
 applyLang();
 markMenu();
-if (audio && musicOn) setPlaying(true); // music on arrival, unless the visitor turned it off
+if (hasMusic && musicOn) setPlaying(true); // music on arrival, unless the visitor turned it off

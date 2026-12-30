@@ -34,9 +34,21 @@ const certs = [
   ] }
 ];
 
-// Background music: put the MP3 in assets/audio/ and fill in the three values, for example
-// { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama artis" }. An empty src hides the music controls.
-const music = { src: "", title: "", artist: "" };
+// One song per project. Put the MP3 files in assets/audio/ and fill in the row, for example
+// { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama band" }. Without src the project plays silently.
+// The names on the left must match `name` in `products` below.
+const songs = {
+  "EOC PMI Sulawesi Selatan":              { src: "", title: "", artist: "" },
+  "Dashboard Operasi Kekeringan PMI 2026": { src: "", title: "", artist: "" },
+  "ENA Toolkit":                           { src: "", title: "", artist: "" },
+  "RC Style Guide":                        { src: "", title: "", artist: "" },
+  "E-Learning IM Cell PMI":                { src: "", title: "", artist: "" },
+  "Latih":                                 { src: "", title: "", artist: "" },
+  "Simple Score":                          { src: "", title: "", artist: "" },
+  "Jotly":                                 { src: "", title: "", artist: "" },
+  "Situs IM PMI Sulawesi Selatan":         { src: "", title: "", artist: "" },
+  "AIOT IMORA":                            { src: "", title: "", artist: "" }
+};
 
 // Coding projects, in display order.
 // img: file in assets/previews (screenshot .webp, or .svg logo when the site is offline); url "#" hides the link;
