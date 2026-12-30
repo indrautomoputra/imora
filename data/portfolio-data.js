@@ -34,9 +34,12 @@ const certs = [
   ] }
 ];
 
+// The song that plays on arrival, before the portfolio starts. It belongs to no project.
+const opening = { src: "", title: "", artist: "" };
+
 // One song per project. Put the MP3 files in assets/audio/ and fill in the row, for example
 // { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama band" }. Without src the song that is playing goes on.
-// The first row is the opening song. A project lasts as long as its song.
+// A project lasts as long as its song.
 // The names on the left must match `name` in `products` below.
 const songs = {
   "EOC PMI Sulawesi Selatan":              { src: "", title: "", artist: "" },

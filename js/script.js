@@ -95,7 +95,8 @@ function switchLang() {
 // ---------- Player: steps through the projects, each as long as its song ----------
 const TRACK_SECONDS = 14; // one round of the description; also the length of a project when no song is set
 const now = document.getElementById("now");
-let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
+// track -1 is the opening song (`opening` in data/portfolio-data.js), which belongs to no project
+let track = opening.src ? -1 : 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
 try { musicOn = localStorage.getItem("music") !== "off"; } catch (e) {}
 
 const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup",
@@ -105,14 +106,15 @@ const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 function showTrack() {
-  const p = products[track];
+  const intro = track < 0, p = intro ? { color: "#3b3346", url: "#" } : products[track];
   document.documentElement.style.setProperty("--c", p.color);
-  all(".t-name", el => { el.textContent = tr(`products.${track}.name`) || p.name; });
-  all(".t-meta", el => { el.textContent = metaOf(p); });
-  all(".cover", el => { el.innerHTML = coverOf(p); });
+  all(".t-name", el => { el.textContent = intro ? opening.title : tr(`products.${track}.name`) || p.name; });
+  all(".t-meta", el => { el.textContent = intro ? opening.artist : metaOf(p); });
+  all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="480" height="600" /></span>' : coverOf(p); });
   all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
+  const desc = intro ? document.querySelector(".lead").textContent : tr(`products.${track}.desc`) || p.desc;
   // one "lyric" line per phrase of the description
-  document.getElementById("lyrics").innerHTML = (tr(`products.${track}.desc`) || p.desc).split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
+  document.getElementById("lyrics").innerHTML = desc.split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
   all(".card", (el, i) => el.classList.toggle("current", i === track));
   showState();
   showTime();
@@ -145,7 +147,7 @@ function showTime() {
 }
 
 function go(i) {
-  track = (i + products.length) % products.length;
+  track = i < 0 ? products.length - 1 : i % products.length;
   loadSong();
   elapsed = song && !audio.ended ? audio.currentTime : 0;
   showTrack();
@@ -161,23 +163,25 @@ function setPlaying(on) {
 }
 
 // ---------- Music: each project has its own song (`songs` in data/portfolio-data.js) ----------
-const audio = new Audio(), hasMusic = Object.values(songs).some(s => s.src);
+const audio = new Audio(), hasMusic = [opening, ...Object.values(songs)].some(s => s.src);
 let song = null; // the song that plays now
 audio.volume = 0.35;
 audio.onplay = audio.onpause = audio.onvolumechange = () => document.documentElement.classList.toggle("music", !audio.paused && !audio.muted);
 audio.onended = () => go(track + 1);
-audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); }; // file missing: go on without it
+audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); if (track < 0) go(0); }; // file missing: go on without it
 all(".song", el => {
   el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
 });
 all("[data-act=music]", el => { el.hidden = !hasMusic; });
 
-// A project without a song keeps the one that is playing, until that one ends
+// A project without a song keeps the one that is playing, until that one ends; the opening song stops
 function loadSong() {
-  const next = songs[products[track].name];
-  if (!next || !next.src || next === song) return;
-  song = next;
-  audio.src = song.src;
+  const next = track < 0 ? opening : songs[products[track].name];
+  if (next && next.src) {
+    if (next === song) return;
+    song = next;
+    audio.src = song.src;
+  } else if (song === opening) song = null;
   showSong();
 }
 function showSong() {
@@ -239,6 +243,7 @@ const actions = {
   prev: () => go(track - 1),
   next: () => go(track + 1),
   toggle: () => setPlaying(!playing),
+  start: () => { if (track < 0) go(0); openNow(); },
   open: openNow,
   close: closeNow,
   theme: switchTheme,
