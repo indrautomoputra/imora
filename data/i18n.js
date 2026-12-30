@@ -21,8 +21,7 @@ const en = {
     light: "Use light theme",
     dark: "Use dark theme",
     musicOn: "Turn music on",
-    musicOff: "Turn music off",
-    musicBox: "Background music"
+    musicOff: "Turn music off"
   },
   lainnyaSub: "I joined PMI in 2015 and have been on the staff of PMI South Sulawesi since May 2022, handling information management, disaster response, and training.",
   water: {

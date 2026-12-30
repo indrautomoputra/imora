@@ -99,7 +99,7 @@ let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
 try { musicOn = localStorage.getItem("music") !== "off"; } catch (e) {}
 
 const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup",
-  light: "Pakai tema terang", dark: "Pakai tema gelap", musicOn: "Nyalakan musik", musicOff: "Matikan musik", musicBox: "Musik latar" };
+  light: "Pakai tema terang", dark: "Pakai tema gelap", musicOn: "Nyalakan musik", musicOff: "Matikan musik" };
 const label = key => tr(`labels.${key}`) || labelsId[key];
 const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
 const clock = s => `0:${String(Math.floor(s)).padStart(2, "0")}`;
@@ -158,40 +158,25 @@ function setPlaying(on) {
   syncMusic();
 }
 
-// ---------- Background music: the official YouTube player, loaded only when it is first needed ----------
-const musicBox = document.getElementById("music");
-// Where the side menu has no room for the video (it must stay visible), music plays only in the now playing view
-const roomy = matchMedia("(min-width: 820px) and (min-height: 640px)");
-let yt = null, ytReady = false;
+// ---------- Background music: the MP3 set in data/portfolio-data.js ----------
+let audio = null;
+if (music.src) {
+  audio = new Audio(music.src);
+  audio.loop = true;
+  audio.volume = 0.35;
+  audio.onplay = audio.onpause = () => document.documentElement.classList.toggle("music", !audio.paused);
+  audio.onerror = dropMusic;
+  all(".tape", el => {
+    el.innerHTML = '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="4"/><rect x="8" y="8" width="32" height="13" rx="6.5"/><circle class="reel" cx="15" cy="14.5" r="4"/><circle class="reel" cx="33" cy="14.5" r="4"/><path d="M12 31l3-6h18l3 6"/></svg><span class="names"><strong></strong><span></span></span>';
+    el.querySelector("strong").textContent = music.title;
+    el.querySelector(".names span").textContent = music.artist;
+  });
+} else dropMusic();
 
 function syncMusic() {
-  const on = playing && musicOn && (roomy.matches || now.open);
-  if (on && !yt) return loadMusic();
-  if (ytReady) on ? yt.playVideo() : yt.pauseVideo();
-  if (yt) showMusicBox(on);
-}
-
-function showMusicBox(on) {
-  musicBox.hidden = !on;
-  document.documentElement.classList.toggle("music", on);
-}
-
-function loadMusic() {
-  yt = {}; // loading
-  roomy.onchange = syncMusic;
-  showMusicBox(true);
-  window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player("yt", {
-      host: "https://www.youtube-nocookie.com",
-      width: 240, height: 200, videoId: musicVideo,
-      playerVars: { playsinline: 1, loop: 1, playlist: musicVideo },
-      events: { onReady: () => { ytReady = true; yt.setVolume(35); syncMusic(); }, onAutoplayBlocked: waitForClick, onError: dropMusic }
-    });
-  };
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = dropMusic;
-  document.head.append(s);
+  if (!audio) return;
+  if (playing && musicOn) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
+  else audio.pause();
 }
 
 // Browsers block sound until the visitor has clicked something: show "paused" and start on the first click
@@ -200,8 +185,12 @@ function waitForClick() {
   document.addEventListener("click", () => { if (!playing && musicOn) setPlaying(true); }, { once: true });
 }
 
-// No connection or the video is gone: the projects keep playing without music
-function dropMusic() { musicOn = false; showMusicBox(false); showState(); }
+// No song set, or the file is missing: the projects play without music
+function dropMusic() {
+  audio = null;
+  document.documentElement.classList.remove("music");
+  all(".tape, [data-act=music]", el => { el.hidden = true; });
+}
 
 function toggleMusic() {
   musicOn = !musicOn;
@@ -217,19 +206,11 @@ function switchTheme() {
   showState();
 }
 
-// Not showModal(): that would cover the music box and block its controls. The page behind is made inert instead.
-const behind = document.querySelectorAll("aside, .tools, main, #player");
 function openNow() {
-  if (!now.open) now.show();
-  behind.forEach(el => { el.inert = true; });
+  if (!now.open) now.showModal();
   setPlaying(true);
 }
-function closeNow() {
-  behind.forEach(el => { el.inert = false; });
-  now.close();
-  syncMusic();
-}
-document.addEventListener("keydown", e => { if (e.key === "Escape" && now.open) closeNow(); });
+function closeNow() { now.close(); }
 
 function tick(t) {
   if (!playing) return;
@@ -273,4 +254,4 @@ addEventListener("scroll", markMenu, { passive: true });
 document.getElementById("year").textContent = new Date().getFullYear();
 applyLang();
 markMenu();
-if (musicOn && roomy.matches) setPlaying(true); // music on arrival, unless the visitor turned it off
+if (audio && musicOn) setPlaying(true); // music on arrival, unless the visitor turned it off

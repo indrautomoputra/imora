@@ -34,8 +34,9 @@ const certs = [
   ] }
 ];
 
-// YouTube video played as background music while the player runs
-const musicVideo = "pAgnJDJN4VA";
+// Background music: put the MP3 in assets/audio/ and fill in the three values, for example
+// { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama artis" }. An empty src hides the music controls.
+const music = { src: "", title: "", artist: "" };
 
 // Coding projects, in display order.
 // img: file in assets/previews (screenshot .webp, or .svg logo when the site is offline); url "#" hides the link;

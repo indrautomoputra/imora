@@ -38,6 +38,7 @@
     <a href="#keahlian"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="nav.3">Keahlian</span></a>
     <a href="#kontak"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav.4">Kontak</span></a>
   </nav>
+  <div class="tape"></div>
 </aside>
 <div class="tools">
   <button onclick="switchLang()" id="lang-toggle" type="button"></button>
@@ -113,7 +114,7 @@
 <footer>&copy; <span id="year">2026</span> Indra Utomo Putra</footer>
 </main>
 
-<!-- The player shows the projects one after another; the sound is the YouTube video in #music -->
+<!-- The player shows the projects one after another; the sound is the MP3 set in data/portfolio-data.js -->
 <div id="player" role="region" data-label="player">
   <div class="progress"></div>
   <button type="button" data-act="open" class="track" data-label="details"><span class="cover"></span><span class="names"><strong class="t-name"></strong><span class="t-meta"></span></span></button>
@@ -126,7 +127,7 @@
 </div>
 
 <dialog id="now" aria-labelledby="now-name">
-  <div class="now-head"><button type="button" data-act="close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" data-act="music"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button></div>
+  <div class="now-head"><button type="button" data-act="close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="tape"></div><button type="button" data-act="music"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button></div>
   <div class="now-body">
     <div class="now-side">
       <div class="cover"></div>
@@ -143,9 +144,6 @@
       <button type="button" data-act="next" data-label="next"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
     </div><span class="t-time"></span></div>
 </dialog>
-
-<!-- YouTube requires its player to stay visible, at least 200x200 -->
-<div id="music" role="region" data-label="musicBox" hidden><div id="yt"></div></div>
 
 <script src="data/portfolio-data.js"></script>
 <script src="data/i18n.js"></script>
