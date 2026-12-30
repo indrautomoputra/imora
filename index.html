@@ -120,8 +120,9 @@
   <div class="right"><span class="t-time"></span><a class="t-link pill" target="_blank" rel="noopener noreferrer" data-i18n="lihat">Buka proyek</a><button type="button" data-act="open" data-label="details"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button></div>
 </div>
 
-<dialog id="now" aria-labelledby="now-name">
-  <div class="now-head"><button type="button" data-act="close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="song"></div><button type="button" data-act="music"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button></div>
+<dialog id="now" aria-labelledby="now-name" data-view="project">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="now-head"><button type="button" data-act="close" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="views"><button type="button" data-act="view" data-to="project" data-i18n="viewProject">Proyek</button><button type="button" data-act="view" data-to="song" data-i18n="viewSong">Lagu</button></div><button type="button" data-act="music"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></button></div>
   <div class="now-body">
     <div class="now-side">
       <div class="cover"></div>
@@ -130,10 +131,11 @@
       <p id="desc"></p>
       <a class="t-link pill" target="_blank" rel="noopener noreferrer" data-i18n="lihat">Buka proyek</a>
     </div>
-    <section class="now-text" aria-labelledby="lyrics-title">
-      <h3 id="lyrics-title" data-i18n="lyrics">Lirik</h3>
+    <div class="now-song">
+      <img id="album" alt="" width="600" height="600" />
+      <div class="song"></div>
       <p id="lyrics"></p>
-    </section>
+    </div>
   </div>
   <div class="now-foot"><div class="progress"></div><span class="t-now"></span><div class="controls">
       <button type="button" data-act="prev" data-label="prev"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
