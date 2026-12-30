@@ -110,7 +110,7 @@ function showTrack() {
   document.documentElement.style.setProperty("--c", p.color);
   all(".t-name", el => { el.textContent = intro ? opening.title : tr(`products.${track}.name`) || p.name; });
   all(".t-meta", el => { el.textContent = intro ? opening.artist : metaOf(p); });
-  all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="480" height="600" /></span>' : coverOf(p); });
+  all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="880" height="880" /></span>' : coverOf(p); });
   all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
   const desc = intro ? document.querySelector(".lead").textContent : tr(`products.${track}.desc`) || p.desc;
   // one "lyric" line per phrase of the description
