@@ -92,8 +92,8 @@ function switchLang() {
   applyLang();
 }
 
-// ---------- Player: steps through the projects, TRACK_SECONDS each ----------
-const TRACK_SECONDS = 14;
+// ---------- Player: steps through the projects, each as long as its song ----------
+const TRACK_SECONDS = 14; // one round of the description; also the length of a project when no song is set
 const now = document.getElementById("now");
 let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
 try { musicOn = localStorage.getItem("music") !== "off"; } catch (e) {}
@@ -135,9 +135,9 @@ function showState() {
 }
 
 function showTime() {
-  const part = elapsed / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
-  document.documentElement.style.setProperty("--p", part);
-  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(TRACK_SECONDS)}`; });
+  const length = song && audio.duration || TRACK_SECONDS, part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
+  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
   const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
   if (line.classList.contains("on")) return;
   [...lines].forEach(l => l.classList.toggle("on", l === line));
@@ -146,8 +146,8 @@ function showTime() {
 
 function go(i) {
   track = (i + products.length) % products.length;
-  elapsed = 0;
   loadSong();
+  elapsed = song && !audio.ended ? audio.currentTime : 0;
   showTrack();
   syncMusic();
   document.querySelector(".now-body").scrollTop = 0;
@@ -164,15 +164,15 @@ function setPlaying(on) {
 const audio = new Audio(), hasMusic = Object.values(songs).some(s => s.src);
 let song = null; // the song that plays now
 audio.volume = 0.35;
-audio.loop = true;
-audio.onplay = audio.onpause = () => document.documentElement.classList.toggle("music", !audio.paused);
-audio.onerror = () => { song = null; audio.pause(); showSong(); }; // file missing: go on without it
+audio.onplay = audio.onpause = audio.onvolumechange = () => document.documentElement.classList.toggle("music", !audio.paused && !audio.muted);
+audio.onended = () => go(track + 1);
+audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); }; // file missing: go on without it
 all(".song", el => {
   el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
 });
 all("[data-act=music]", el => { el.hidden = !hasMusic; });
 
-// A project without a song keeps the one that is playing
+// A project without a song keeps the one that is playing, until that one ends
 function loadSong() {
   const next = songs[products[track].name];
   if (!next || !next.src || next === song) return;
@@ -189,8 +189,10 @@ function showSong() {
   });
 }
 
+// Turning music off only mutes it, so the song keeps the time
 function syncMusic() {
-  if (playing && musicOn && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
+  audio.muted = !musicOn;
+  if (playing && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
   else audio.pause();
 }
 
@@ -222,9 +224,9 @@ function closeNow() { now.close(); }
 
 function tick(t) {
   if (!playing) return;
-  elapsed += Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
+  elapsed = song ? audio.currentTime : elapsed + Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
   lastFrame = t;
-  if (elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
+  if (!song && elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
   requestAnimationFrame(tick);
 }
 
