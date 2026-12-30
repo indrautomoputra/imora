@@ -26,7 +26,7 @@ const en = {
   lainnyaSub: "I joined PMI in 2015 and have been on the staff of PMI South Sulawesi since May 2022, handling information management, disaster response, and training.",
   worksTitle: "Dashboards, infographics, and mapping",
   certsTitle: "Certifications and training",
-  about: "I work in Information Management at PMI South Sulawesi. Many of the apps here started from needs I met at the command post: collecting field reports, checking them, and presenting them for decisions.",
+  about: "I work at PMI South Sulawesi Province, in the Disaster Management Division. Many of the apps here started from needs I met at the command post: collecting field reports, checking them, and presenting them for decisions.",
   stats: ["years of experience", "assignments", "trainings attended"],
   kontakSub: "For collaboration, app development, or humanitarian data needs.",
   skillGroups: {
