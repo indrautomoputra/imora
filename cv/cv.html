@@ -9,7 +9,7 @@
        msedge --headless --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=assets/CV-Indra-Utomo-Putra-Syarif.pdf cv/cv.html -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* Look follows the owner's RC Style Guide (github.com/indrautomoputra/rc-style-guide): tokens from 01-fondasi.md,
        chip / kpi / table / footer from 02-komponen.md, with sizes in pt/mm for A4 print. */
@@ -18,7 +18,7 @@
     :root {
       --color-red: #D22730; --color-navy: #011E41; --color-white: #FFFFFF; --color-bg: #FAFAF9;
       --color-gray-50: #F5F5F4; --color-gray-100: #EFEFED; --color-gray-200: #E7E5E4; --color-gray-500: #706964; --color-gray-600: #57534E; --color-gray-700: #3F3B38;
-      --font-body: "Inter", system-ui, sans-serif; --font-mono: "JetBrains Mono", Consolas, monospace;
+      --font-body: "Inter", system-ui, sans-serif;
       --radius-md: 10px; --radius-lg: 14px; --radius-full: 999px;
       --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
     }
@@ -41,9 +41,8 @@
     .name span { color: var(--color-red); }
     .role { font-size: 10.6pt; font-weight: 600; color: var(--color-navy); margin-top: var(--space-2); }
     .focus { color: var(--color-gray-500); margin-bottom: var(--space-3); }
-    .contacts, .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
-    .contacts a, .contacts span, .tag { padding: 3px var(--space-2); border-radius: var(--radius-full); background: var(--color-gray-100); font-size: 7.8pt; font-weight: 500; line-height: 1.5; color: var(--color-gray-600); }
-    .tag { border-radius: var(--radius-md); }
+    .contacts { display: flex; flex-wrap: wrap; gap: 5px; }
+    .contacts a, .contacts span { padding: 3px var(--space-2); border-radius: var(--radius-full); background: var(--color-gray-100); font-size: 7.8pt; font-weight: 500; line-height: 1.5; color: var(--color-gray-600); }
 
     .mini { padding: 9mm 13mm 5mm; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--color-gray-200); }
     .mini b { font-size: 13pt; font-weight: 700; letter-spacing: -0.03em; color: var(--color-navy); }
@@ -66,14 +65,19 @@
     ul { padding-left: 1.1em; }
     li { margin-bottom: 2px; }
     li::marker { color: var(--color-red); }
+    .plain li { margin-bottom: 5px; font-size: 9pt; }
     .skill { margin-bottom: var(--space-2); line-height: 1.45; }
     .skill b { display: block; font-size: 9pt; font-weight: 600; color: var(--color-navy); }
     .skill span { font-size: 8.6pt; color: var(--color-gray-600); }
 
     .item { margin-bottom: var(--space-3); break-inside: avoid; }
     .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
-    .employer { margin-bottom: var(--space-3); }
-    .when { font-family: var(--font-mono); font-size: 8pt; font-weight: 500; white-space: nowrap; color: var(--color-gray-500); }
+    .employer { margin-bottom: var(--space-2); }
+    .employer h3 { font-size: 11pt; font-weight: 700; }
+    .item > .employer { margin-bottom: 0; }
+    .roles { margin-bottom: var(--space-4); padding-left: var(--space-3); border-left: 2px solid var(--color-gray-200); }
+    .roles .item:last-child { margin-bottom: 0; }
+    .when { font-variant-numeric: tabular-nums; font-size: 8.4pt; font-weight: 500; white-space: nowrap; color: var(--color-gray-500); }
     .item ul { margin: 2px 0; }
     .item p, .hint { font-size: 8.8pt; color: var(--color-gray-600); }
     .sub { font-size: 9pt; font-weight: 600; color: var(--color-navy); margin: 6px 0 3px; }
@@ -86,12 +90,12 @@
     .history h2 { margin-bottom: var(--space-1); }
     .history .hint { margin-bottom: var(--space-2); color: var(--color-gray-500); }
     .table-wrap { border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; font-size: 7.3pt; line-height: 1.22; }
+    table { width: 100%; border-collapse: collapse; font-size: 7.9pt; line-height: 1.25; }
     th { padding: 4px var(--space-3); text-align: left; background: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200); font-size: 7pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-gray-500); }
     td { padding: 1.2px var(--space-3); vertical-align: top; border-bottom: 1px solid var(--color-gray-200); }
     tr:last-child td { border-bottom: 0; }
     td:first-child { white-space: nowrap; font-weight: 500; color: var(--color-navy); width: 27mm; }
-    td:last-child { width: 45mm; color: var(--color-gray-600); }
+    td:last-child { width: 42mm; color: var(--color-gray-600); }
     tr.year td { padding: 1.5px var(--space-3); background: var(--color-gray-50); font-weight: 400; color: var(--color-gray-500); }
     tr.year b { font-weight: 700; font-size: 8.4pt; color: var(--color-navy); }
 
@@ -149,16 +153,16 @@
       <div class="block">
         <h2>Pengalaman</h2>
         <div class="item-head employer"><h3>Staf Markas · PMI Provinsi Sulawesi Selatan</h3><span class="when">Mei 2022 – Sekarang</span></div>
-        <div class="item">
+        <div class="roles"><div class="item">
           <div class="item-head"><h3>Koordinator Pusdatin · Respons Kekeringan Sulawesi Selatan</h3><span class="when">2024</span></div>
           <p>Mengoordinasikan pengelolaan data dan informasi posko, alur layanan, serta pelaporan harian sebagai dasar pengambilan keputusan respons.</p>
-        </div>
+        </div></div>
         <div class="item">
-          <div class="item-head"><h3>Staf Administrasi &amp; Organisasi · PMI Kota Palopo</h3><span class="when">2016 – 2018</span></div>
+          <div class="item-head employer"><h3>Staf Administrasi &amp; Organisasi · PMI Kota Palopo</h3><span class="when">2016 – 2018</span></div>
           <p>Persuratan, arsip, laporan berkala, Juknis/ToR kegiatan, serta perencanaan dan monitoring program ORKOM.</p>
         </div>
         <div class="item-head employer"><h3>Penugasan Lapangan sebagai Relawan dan Staf PMI</h3><span class="when">2016 – Sekarang</span></div>
-        <div class="item">
+        <div class="roles"><div class="item">
           <div class="item-head"><h3>Tim Asesmen &amp; Distribusi Bantuan</h3><span class="when">2016 – Sekarang</span></div>
           <p>Melaksanakan asesmen kebutuhan, pengumpulan dan pengolahan data lapangan, serta mendukung distribusi bantuan kemanusiaan di berbagai wilayah terdampak bencana.</p>
         </div>
@@ -171,7 +175,7 @@
             <li>Respons Longsor (Palopo, Angkona) dan Respons COVID-19</li>
           </ul>
           <p>Mendukung pengelolaan posko, pencatatan layanan, serta koordinasi operasional di lapangan.</p>
-        </div>
+        </div></div>
         <p class="hint">Rincian 41 penugasan 2016–2026 ada di halaman 3.</p>
       </div>
     </section>
@@ -191,15 +195,15 @@
     <aside>
       <div class="block">
         <h2>Keahlian Utama</h2>
-        <div class="tag-list">
-          <span class="tag">Manajemen Posko &amp; Camp Management</span>
-          <span class="tag">Respons Bencana &amp; Kesiapsiagaan</span>
-          <span class="tag">Asesmen Kebutuhan &amp; Pengumpulan Data</span>
-          <span class="tag">Pemetaan GIS &amp; Analisis Spasial</span>
-          <span class="tag">Information Management &amp; Pelaporan</span>
-          <span class="tag">Pengumpulan Data Digital (KoBo Collect)</span>
-          <span class="tag">Distribusi Bantuan &amp; Logistik</span>
-        </div>
+        <ul class="plain">
+          <li>Manajemen Posko &amp; Camp Management</li>
+          <li>Respons Bencana &amp; Kesiapsiagaan</li>
+          <li>Asesmen Kebutuhan &amp; Pengumpulan Data</li>
+          <li>Pemetaan GIS &amp; Analisis Spasial</li>
+          <li>Information Management &amp; Pelaporan</li>
+          <li>Pengumpulan Data Digital (KoBo Collect)</li>
+          <li>Distribusi Bantuan &amp; Logistik</li>
+        </ul>
       </div>
 
       <div class="block">
@@ -315,7 +319,7 @@
         <tr><td>24–31 Okt</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Jeneponto</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
         <tr><td>10–16 Okt</td><td>Pendidikan dan Pelatihan Dasar KSR PMI Unit Markas Kabupaten Enrekang</td><td>Pengendali Diklat &amp; Pelatih</td></tr>
         <tr><td>24–30 Sep</td><td>Pelatihan operator produksi air minum dan distribusi (WASH) PMI Provinsi Sulawesi Selatan</td><td>Pengendali Diklat</td></tr>
-        <tr><td>22–23 Jul</td><td>Musyawarah Daerah Forum Komunikasi KSR PMI Unit Perguruan Tinggi se-Sulawesi Selatan</td><td>Asisten Fasilitator</td></tr>
+        <tr><td>22–23 Jul</td><td>Musyawarah Daerah Forum Komunikasi KSR PMI Unit Perguruan Tinggi <span style="white-space: nowrap">se-Sulawesi</span> Selatan</td><td>Asisten Fasilitator</td></tr>
         <tr><td>20 Jul</td><td>Sosialisasi formulir respons pelayanan PMI berbasis KoBo Collect</td><td>Narasumber</td></tr>
         <tr><td>22–27 Jun</td><td>Survei baseline program CP3</td><td>IT Support</td></tr>
         <tr><td>13 Jun</td><td>Peresmian desa sasaran serta pengukuhan relawan markas dan Komite Desa program CP3</td><td>Narasumber</td></tr>
