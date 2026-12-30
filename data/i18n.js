@@ -24,12 +24,6 @@ const en = {
     musicOff: "Turn music off"
   },
   lainnyaSub: "I joined PMI in 2015 and have been on the staff of PMI South Sulawesi since May 2022, handling information management, disaster response, and training.",
-  water: {
-    title: "Clean water delivered by PMI in South Sulawesi during drought responses",
-    head: ["Year", "Clean water", "Beneficiaries"],
-    liters: ["4.6+ million liters", "2.1+ million liters", "5+ million liters"],
-    people: ["286,000+", "158,000+", "233,000+"]
-  },
   worksTitle: "Dashboards, infographics, and mapping",
   certsTitle: "Certifications and training",
   about: "I work in Information Management at PMI South Sulawesi. Many of the apps here started from needs I met at the command post: collecting field reports, checking them, and presenting them for decisions.",
