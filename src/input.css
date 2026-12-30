@@ -149,7 +149,7 @@ footer { color: var(--dim); font-size: 0.9375rem; }
 /* ---------- Now playing ---------- */
 /* always dark, like the cover it grows from */
 #now { --fg: #f4f2f7; --solid: #fff; --on-solid: #131017; --solid-hover: #dfdae6; --hover: rgba(255, 255, 255, 0.13); --track: rgba(255, 255, 255, 0.18);
-  position: fixed; inset: 0; z-index: 40; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 1rem clamp(1.1rem, 5vw, 5rem) 1.25rem; border: 0; color: var(--fg); background: linear-gradient(200deg, color-mix(in srgb, var(--c) 78%, #000), color-mix(in srgb, var(--c) 26%, #0c0a0e) 75%); overflow: hidden; }
+  position: fixed; inset: 0; z-index: 40; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0.75rem clamp(1.1rem, 5vw, 5rem) 1.25rem; border: 0; color: var(--fg); background: linear-gradient(200deg, color-mix(in srgb, var(--c) 78%, #000), color-mix(in srgb, var(--c) 26%, #0c0a0e) 75%); overflow: hidden; }
 #now[open] { display: flex; flex-direction: column; }
 .now-head { flex: none; display: flex; justify-content: space-between; margin-inline: -0.7rem; }
 /* only this part scrolls, so the controls stay in reach on small screens */
@@ -187,8 +187,8 @@ footer { color: var(--dim); font-size: 0.9375rem; }
 @media (max-width: 1099px) {
   #player .t-time { display: none; }
 }
-/* one column: the video sits beside the cover */
-@media (max-width: 999px) {
+/* tablets: the video sits beside the cover */
+@media (min-width: 820px) and (max-width: 999px) {
   .music .now-body { align-content: start; }
   .music .now-side .cover { width: min(calc(100% - 255px), 40svh); }
   .music .now-side { display: grid; grid-template-rows: minmax(205px, auto); align-items: start; }
@@ -212,14 +212,24 @@ footer { color: var(--dim); font-size: 0.9375rem; }
   #player .right { display: none; }
   #player .controls { gap: 0; }
   .track .cover { width: 2.9rem; }
-  .now-side .cover { width: min(100%, 32svh); }
-  .now-body { gap: 1rem; padding-block: 0.5rem 1rem; }
-  .now-side h2 { margin-top: 0.75rem; font-size: 1.4rem; }
-  #lyrics { font-size: 1.25rem; }
-  .now-foot { row-gap: 0.75rem; }
-  .now-foot .pill { grid-column: 1 / -1; order: -1; justify-self: stretch; justify-content: center; }
-  #now[open] ~ #music { width: 200px; right: 0.8rem; }
-  .music .now-side .cover { width: calc(100% - 215px); }
+  .now-body { display: flex; flex-direction: column; justify-content: safe center; gap: 0; padding-block: 0.75rem; }
+  .now-side, .now-text { display: contents; }
+  .now-side h2 { margin: 0.7rem 0 0; font-size: 1.3rem; }
+  #lyrics { margin-top: 0.8rem; font-size: 1.1875rem; }
+  #lyrics span { margin-bottom: 0.3em; }
+  .now-foot { grid-template-columns: 1fr auto; row-gap: 0.75rem; }
+  .now-foot .t-time { display: none; }
+  /* now playing, top to bottom: video across the full width, app preview, explanation */
+  :root { --video: max(200px, min(56.25vw, 38svh)); }
+  #now[open] ~ #music { top: 3.625rem; left: 0; right: 0; width: 100%; height: var(--video); border-radius: 0; }
+  .music .now-body { margin-top: var(--video); justify-content: flex-start; }
+  .now-body > *, .now-side > *, .now-text > * { flex: none; }
+  .now-side .cover { width: 100%; border-radius: 12px; }
+  .now-side .art { aspect-ratio: 8 / 5; }
+  .now-side .art img, .now-side .art img[src$=".svg"] { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  /* the preview gives way when the explanation needs the room */
+  .music .now-side .cover { flex: 0 1 24svh; min-height: 6.5rem; }
+  .music .now-side .art { aspect-ratio: auto; height: 100%; }
 }
 
 /* The logo strokes move like an equalizer while playing */
