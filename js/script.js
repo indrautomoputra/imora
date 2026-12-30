@@ -138,7 +138,10 @@ function showTime() {
   const part = elapsed / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
   document.documentElement.style.setProperty("--p", part);
   all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(TRACK_SECONDS)}`; });
-  [...lines].forEach((l, i) => l.classList.toggle("on", i === Math.min(lines.length - 1, Math.floor(part * lines.length))));
+  const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
+  if (line.classList.contains("on")) return;
+  [...lines].forEach(l => l.classList.toggle("on", l === line));
+  if (playing && now.open) line.scrollIntoView({ block: "nearest" }); // follows along when the text does not fit
 }
 
 function go(i) {
