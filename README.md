@@ -1,12 +1,11 @@
 # IMora - Indra Utomo Putra
 
-Portfolio website for Data & Information Management, GIS, and Emergency Response.
+Portfolio website: web apps and dashboards, mostly for humanitarian work.
 
 ## Stack
 
 - HTML + vanilla JS + Tailwind CSS v3 (CLI build)
-- Scroll story with a raw WebGL 3D scene (`js/scene.js`) and glass panels
-- Motion (self-hosted in `vendor/motion/`) for animations, Font Awesome icons
+- Laid out like a music player: projects as covers, a player bar, and a "now playing" view, an optional song per project, dark and light theme
 - Dual-language (ID/EN)
 - CV: `cv/cv.html` → `assets/CV-Indra-Utomo-Putra-Syarif.pdf`, downloaded from the unlinked address `/cv`
 

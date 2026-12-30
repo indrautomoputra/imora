@@ -1,8 +1,3 @@
-// data icons are bare names ("fa-map") unless they carry their own style prefix ("fab fa-react")
-const iconClass = icon => (icon.startsWith("fa-") ? "fas " : "") + icon;
-
-let motionPaused = false; // read by js/scene.js
-
 function tr(key) {
   if (currentLang === "id") return null;
   const keys = key.split(".");
@@ -20,52 +15,50 @@ function tr(key) {
   return val;
 }
 
+const newTab = `target="_blank" rel="noopener noreferrer"`;
+
 function renderStats() {
   document.getElementById("stats-container").innerHTML = profile.stats.map((s, i) =>
-    `<div class="tile"><p class="num" data-count="${parseInt(s.value)}">${s.value}</p><p>${tr(`stats.${i}`) || s.label}</p></div>`
+    `<li><strong>${s.value}</strong> ${tr(`stats.${i}`) || s.label}</li>`
   ).join("");
-}
-
-function renderFacts() {
-  document.getElementById("facts").innerHTML = profile.facts.map((f, i) => {
-    const t = tr(`facts.${i}`) || f;
-    return `<div><h3>${t.title}</h3><ul class="tags">${t.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
-  }).join("");
 }
 
 function renderSkills() {
   document.getElementById("skills-groups").innerHTML = Object.entries(profile.skills).map(([group, items]) =>
-    `<div class="tile"><h3>${tr(`skillGroups.${group}`) || group}</h3>
-      <ul>${items.map(s => `<li><i class="${iconClass(s.icon)}" aria-hidden="true"></i>${s.name}</li>`).join("")}</ul></div>`
+    `<div><dt>${tr(`skillGroups.${group}`) || group}</dt><dd>${items.join(", ")}</dd></div>`
   ).join("");
 }
 
 function renderCerts() {
   document.getElementById("cert-badges").innerHTML = (tr("certs") || certs).map(g =>
-    `<div><h3>${g.title}</h3>
-      <ul>${g.items.map(c => `<li class="tile"><i class="fas fa-award" aria-hidden="true"></i><span>${c}</span></li>`).join("")}</ul></div>`
+    `<h3>${g.title}</h3><ul>${g.items.map(c => `<li>${c}</li>`).join("")}</ul>`
   ).join("");
 }
 
-// js/scene.js positions these cards as a 3D carousel on scroll
+const metaOf = p => {
+  const type = tr(`types.${p.type}`) || p.type;
+  return type[0].toUpperCase() + type.slice(1);
+};
+const coverOf = p => `<span class="art" style="--c:${p.color}"><img src="assets/previews/${p.img}" alt="" width="800" height="500" /></span>`;
+
 function renderProducts() {
-  document.getElementById("products-container").innerHTML = products.map((p, i) => {
-    const name = tr(`products.${i}.name`) || p.name;
-    const view = tr("lihat") || "Lihat proyek";
-    const links = p.links
-      ? `<p class="links-label">${tr("trainingSites") || "Situs pelatihan"}</p>
-        <ul class="tags">${p.links.map(l => `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a></li>`).join("")}</ul>`
+  document.getElementById("products-container").innerHTML = products.map((p, i) => `<article class="card">
+      ${coverOf(p)}
+      <h3><button type="button" data-act="pick" data-i="${i}">${tr(`products.${i}.name`) || p.name}</button></h3>
+      <p>${metaOf(p)}</p>
+    </article>`).join("");
+}
+
+function renderWorks() {
+  document.getElementById("works-container").innerHTML = works.map((w, i) => {
+    const name = tr(`works.${i}.name`) || w.name;
+    const links = w.links
+      ? `<p class="links">${w.links.map(l => `<a href="${l.url}" ${newTab}>${l.name}</a>`).join("")}</p>`
       : "";
-    const cta = p.url !== "#"
-      ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn" aria-label="${view}: ${name}">${view} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
-      : "";
-    return `<article class="card">
-      <div class="meta"><span>${tr(`types.${p.type}`) || p.type}</span><span>${p.year}</span></div>
-      <img src="assets/previews/${p.img}" alt="" width="800" height="450" loading="lazy" />
-      <h3>${name}</h3>
-      <p>${tr(`products.${i}.desc`) || p.desc}</p>
-      ${links}${cta}
-    </article>`;
+    return `<li>
+      <h4>${w.url !== "#" ? `<a href="${w.url}" ${newTab}>${name}</a>` : name}</h4><span class="year">${w.year}</span>
+      <p>${tr(`works.${i}.desc`) || w.desc}</p>${links}
+    </li>`;
   }).join("");
 }
 
@@ -77,90 +70,207 @@ function applyLang() {
     el.textContent = tr(el.dataset.i18n) || el.dataset.i18nId;
   });
 
-  document.querySelector("#lang-toggle span").textContent = currentLang === "id" ? "EN" : "ID";
-  updateMotionToggle();
+  const toggle = document.getElementById("lang-toggle");
+  toggle.textContent = currentLang === "id" ? "EN" : "ID";
+  toggle.setAttribute("aria-label", currentLang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia");
+  document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", label(el.dataset.label)));
 
   renderStats();
-  renderFacts();
   renderSkills();
   renderCerts();
   renderProducts();
+  renderWorks();
+  showTrack();
 }
+
+// localStorage throws when the browser blocks site storage; the toggles still work, they just aren't remembered
+function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
 function switchLang() {
   currentLang = currentLang === "id" ? "en" : "id";
-  // localStorage throws when the browser blocks site storage; the toggle still works, it just isn't remembered
-  try { localStorage.setItem("lang", currentLang); } catch (e) {}
+  save("lang", currentLang);
   applyLang();
 }
 
-function updateMotionToggle() {
-  const btn = document.getElementById("motion-toggle");
-  btn.title = motionPaused ? tr("motion.play") || "Putar gerak" : tr("motion.pause") || "Jeda gerak";
-  btn.setAttribute("aria-label", btn.title);
-  btn.querySelector("i").className = motionPaused ? "fas fa-play" : "fas fa-pause";
+// ---------- Player: steps through the projects, each as long as its song ----------
+const TRACK_SECONDS = 14; // one round of the description; also the length of a project when no song is set
+const now = document.getElementById("now");
+// track -1 is the opening song (`opening` in data/portfolio-data.js), which belongs to no project
+let track = opening.src ? -1 : 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
+try { musicOn = localStorage.getItem("music") !== "off"; } catch (e) {}
+
+const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup",
+  light: "Pakai tema terang", dark: "Pakai tema gelap", musicOn: "Nyalakan musik", musicOff: "Matikan musik" };
+const label = key => tr(`labels.${key}`) || labelsId[key];
+const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+function showTrack() {
+  const intro = track < 0, p = intro ? { color: "#3b3346", url: "#" } : products[track];
+  document.documentElement.style.setProperty("--c", p.color);
+  all(".t-name", el => { el.textContent = intro ? opening.title : tr(`products.${track}.name`) || p.name; });
+  all(".t-meta", el => { el.textContent = intro ? opening.artist : metaOf(p); });
+  all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="880" height="880" /></span>' : coverOf(p); });
+  all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
+  const desc = intro ? document.querySelector(".lead").textContent : tr(`products.${track}.desc`) || p.desc;
+  // one "lyric" line per phrase of the description
+  document.getElementById("lyrics").innerHTML = desc.split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
+  all(".card", (el, i) => el.classList.toggle("current", i === track));
+  showState();
+  showTime();
 }
 
-function toggleMobileMenu() {
-  const open = !document.getElementById("mobile-menu").classList.toggle("hidden");
-  const btn = document.getElementById("menu-toggle");
-  btn.setAttribute("aria-expanded", open);
-  btn.querySelector("i").className = open ? "fas fa-xmark" : "fas fa-bars";
-}
-
-function closeMobileMenu() {
-  if (!document.getElementById("mobile-menu").classList.contains("hidden")) toggleMobileMenu();
-}
-
-// Counts up inside the element's own text, so "4,6 juta+ liter" and "4.6+ million liters" keep their wording
-function countUp(el) {
-  const target = +el.dataset.count, digits = target % 1 ? 1 : 0, shown = el.textContent;
-  Motion.animate(0, target, {
-    duration: 1.6, ease: [0.2, 0.8, 0.2, 1],
-    onUpdate: v => {
-      const text = el.dataset.i18n ? tr(el.dataset.i18n) || el.dataset.i18nId : shown;
-      el.textContent = text.replace(/[\d.,]+/, v.toLocaleString(currentLang, { minimumFractionDigits: digits, maximumFractionDigits: digits }));
-    }
+function showState() {
+  document.documentElement.classList.toggle("playing", playing);
+  all("[data-act=toggle]", el => {
+    el.setAttribute("aria-label", label(playing ? "pause" : "play"));
+    el.querySelector("use").setAttribute("href", playing ? "#i-pause" : "#i-play");
   });
+  all("[data-act=music]", el => {
+    el.setAttribute("aria-label", label(musicOn ? "musicOff" : "musicOn"));
+    el.querySelector("use").setAttribute("href", musicOn ? "#i-note" : "#i-note-off");
+  });
+  const light = document.documentElement.dataset.theme === "light", theme = document.querySelector("[data-act=theme]");
+  theme.setAttribute("aria-label", label(light ? "dark" : "light"));
+  theme.querySelector("use").setAttribute("href", light ? "#i-moon" : "#i-sun");
+  document.querySelector("meta[name=theme-color]").content = light ? "#f5f3f8" : "#0c0a0e";
 }
 
-// One-off entrance animations (Motion). Skipped entirely under prefers-reduced-motion;
-// the CSS only hides [data-reveal]/[data-stagger] when motion is allowed, so content is never stuck hidden.
-function initMotion() {
-  if (!window.Motion) { document.documentElement.classList.remove("js"); return; }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const { animate, inView, stagger } = Motion;
-  const spring = { type: "spring", stiffness: 160, damping: 20 };
-
-  // Name lands letter by letter; the label keeps it one name for screen readers
-  const name = document.getElementById("hero-name");
-  const words = name.textContent.trim().split(/\s+/);
-  name.setAttribute("aria-label", words.join(" "));
-  name.innerHTML = words.map(w => `<span class="word" aria-hidden="true">${[...w].map(c => `<span class="char">${c}</span>`).join("")}</span>`).join(" ");
-  name.style.opacity = 1;
-  animate(name.querySelectorAll(".char"), { opacity: [0, 1], y: [80, 0], rotateX: [-90, 0], filter: ["blur(12px)", "blur(0px)"] }, { ...spring, delay: stagger(0.05) });
-
-  document.querySelectorAll("[data-reveal]").forEach(el => {
-    inView(el, () => { animate(el, { opacity: [0, 1], y: [50, 0] }, spring); }, { amount: 0.15 });
-  });
-
-  document.querySelectorAll("[data-stagger]").forEach(el => {
-    inView(el, () => {
-      animate(el.children, { opacity: [0, 1], y: [60, 0], rotateX: [-25, 0], scale: [0.94, 1] }, { ...spring, delay: stagger(0.05) })
-        .then(() => el.classList.add("is-in"));
-    }, { amount: 0.05 });
-  });
-
-  document.querySelectorAll("[data-count]").forEach(el => {
-    inView(el, () => { countUp(el); }, { amount: 0.6 });
-  });
+function showTime() {
+  const length = song && audio.duration || TRACK_SECONDS, part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
+  all(".t-now", el => { el.textContent = clock(elapsed); });
+  all(".t-length", el => { el.textContent = clock(length); });
+  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
+  const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
+  if (line.classList.contains("on")) return;
+  [...lines].forEach(l => l.classList.toggle("on", l === line));
+  if (playing && now.open) line.scrollIntoView({ block: "nearest" }); // follows along when the text does not fit
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("motion-toggle").onclick = () => { motionPaused = !motionPaused; updateMotionToggle(); };
+function go(i) {
+  track = i < 0 ? products.length - 1 : i % products.length;
+  loadSong();
+  elapsed = song && !audio.ended ? audio.currentTime : 0;
+  showTrack();
+  syncMusic();
+  document.querySelector(".now-body").scrollTop = 0;
+}
 
-  applyLang();
-  initMotion();
-  initScene();
+function setPlaying(on) {
+  if (on && !playing) { lastFrame = performance.now(); requestAnimationFrame(tick); }
+  playing = on;
+  showState();
+  syncMusic();
+}
+
+// ---------- Music: each project has its own song (`songs` in data/portfolio-data.js) ----------
+const audio = new Audio(), hasMusic = [opening, ...Object.values(songs)].some(s => s.src);
+let song = null; // the song that plays now
+audio.volume = 0.35;
+audio.onplay = audio.onpause = audio.onvolumechange = () => document.documentElement.classList.toggle("music", !audio.paused && !audio.muted);
+audio.onended = () => go(track + 1);
+audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); if (track < 0) go(0); }; // file missing: go on without it
+all(".song", el => {
+  el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
 });
+all("[data-act=music]", el => { el.hidden = !hasMusic; });
+
+// A project without a song keeps the one that is playing, until that one ends; the opening song stops
+function loadSong() {
+  const next = track < 0 ? opening : songs[products[track].name];
+  if (next && next.src) {
+    if (next === song) return;
+    song = next;
+    audio.src = song.src;
+  } else if (song === opening) song = null;
+  showSong();
+}
+function showSong() {
+  all(".song", el => {
+    el.hidden = !song;
+    if (!song) return;
+    el.querySelector("strong").textContent = song.title;
+    el.querySelector(".names span").textContent = song.artist;
+  });
+}
+
+// Turning music off only mutes it, so the song keeps the time
+function syncMusic() {
+  audio.muted = !musicOn;
+  if (playing && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
+  else audio.pause();
+}
+
+// Browsers block sound until the visitor has clicked something: show "paused" and start on the first click
+function waitForClick() {
+  setPlaying(false);
+  document.addEventListener("click", () => { if (!playing && musicOn) setPlaying(true); }, { once: true });
+}
+
+function toggleMusic() {
+  musicOn = !musicOn;
+  save("music", musicOn ? "on" : "off");
+  showState();
+  syncMusic();
+}
+
+function switchTheme() {
+  const root = document.documentElement, next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  save("theme", next);
+  showState();
+}
+
+function openNow() {
+  if (!now.open) now.showModal();
+  setPlaying(true);
+}
+function closeNow() { now.close(); }
+
+function tick(t) {
+  if (!playing) return;
+  elapsed = song ? audio.currentTime : elapsed + Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
+  lastFrame = t;
+  if (!song && elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
+  requestAnimationFrame(tick);
+}
+
+function setMenu(open) {
+  document.querySelector("aside").classList.toggle("open", open);
+  document.getElementById("menu-toggle").setAttribute("aria-expanded", open);
+}
+
+const actions = {
+  prev: () => go(track - 1),
+  next: () => go(track + 1),
+  toggle: () => setPlaying(!playing),
+  start: () => { if (track < 0) go(0); openNow(); },
+  open: openNow,
+  close: closeNow,
+  theme: switchTheme,
+  music: toggleMusic,
+  pick: el => { go(+el.dataset.i); openNow(); }
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (el) actions[el.dataset.act](el);
+});
+document.getElementById("menu-toggle").onclick = e => setMenu(e.currentTarget.getAttribute("aria-expanded") !== "true");
+document.getElementById("menu").onclick = e => { if (e.target.closest("a")) setMenu(false); };
+
+// Marks the menu item of the section in view; the last section is too short to reach the top
+const sections = [...document.querySelectorAll("main > section")];
+function markMenu() {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const here = atEnd ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top < innerHeight * 0.25) || sections[0];
+  all("#menu a", a => { if (a.hash === `#${here.id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+}
+addEventListener("scroll", markMenu, { passive: true });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+loadSong();
+showSong();
+applyLang();
+markMenu();
+if (hasMusic && musicOn) setPlaying(true); // music on arrival, unless the visitor turned it off
