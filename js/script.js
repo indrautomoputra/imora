@@ -37,7 +37,7 @@ function renderCerts() {
 
 const metaOf = p => {
   const type = tr(`types.${p.type}`) || p.type;
-  return `${type[0].toUpperCase()}${type.slice(1)} • ${p.year}`;
+  return type[0].toUpperCase() + type.slice(1);
 };
 const coverOf = p => `<span class="art" style="--c:${p.color}"><img src="assets/previews/${p.img}" alt="" width="800" height="500" /></span>`;
 
