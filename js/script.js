@@ -185,13 +185,19 @@ function loadMusic() {
       host: "https://www.youtube-nocookie.com",
       width: 240, height: 200, videoId: musicVideo,
       playerVars: { playsinline: 1, loop: 1, playlist: musicVideo },
-      events: { onReady: () => { ytReady = true; yt.setVolume(35); syncMusic(); }, onError: dropMusic }
+      events: { onReady: () => { ytReady = true; yt.setVolume(35); syncMusic(); }, onAutoplayBlocked: waitForClick, onError: dropMusic }
     });
   };
   const s = document.createElement("script");
   s.src = "https://www.youtube.com/iframe_api";
   s.onerror = dropMusic;
   document.head.append(s);
+}
+
+// Browsers block sound until the visitor has clicked something: show "paused" and start on the first click
+function waitForClick() {
+  setPlaying(false);
+  document.addEventListener("click", () => { if (!playing && musicOn) setPlaying(true); }, { once: true });
 }
 
 // No connection or the video is gone: the projects keep playing without music
@@ -267,3 +273,4 @@ addEventListener("scroll", markMenu, { passive: true });
 document.getElementById("year").textContent = new Date().getFullYear();
 applyLang();
 markMenu();
+if (musicOn && roomy.matches) setPlaying(true); // music on arrival, unless the visitor turned it off
