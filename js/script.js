@@ -139,6 +139,8 @@ function showState() {
 function showTime() {
   const length = song && audio.duration || TRACK_SECONDS, part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
   document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
+  all(".t-now", el => { el.textContent = clock(elapsed); });
+  all(".t-length", el => { el.textContent = clock(length); });
   all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
   const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
   if (line.classList.contains("on")) return;
