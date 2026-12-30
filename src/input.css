@@ -80,7 +80,20 @@ aside nav a[aria-current] { color: var(--fg); background: var(--hover); }
 main { margin-left: var(--side); padding: 4.75rem clamp(1.1rem, 3.5vw, 3rem) calc(var(--player) + 2rem); max-width: 86rem; }
 main > section { margin-bottom: 3.5rem; }
 #beranda { display: flex; align-items: center; gap: 2rem; margin-bottom: 2.75rem; }
-#beranda img { width: 13rem; height: 13rem; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.deck { position: relative; flex: none; width: 23rem; max-width: 100%; }
+.deck svg { display: block; width: 100%; }
+.deck .body { fill: color-mix(in srgb, var(--c) 34%, var(--bg)); stroke: var(--line); }
+.deck .platter { fill: #8d8796; }
+.deck .vinyl { fill: #0b0a0c; }
+.deck .groove { fill: none; stroke: #2c2930; }
+.deck .shine { fill: rgba(255, 255, 255, 0.09); }
+.deck .base, .deck .knob { fill: #2b2731; stroke: #8d8796; }
+.deck .lamp { fill: #5a5462; }
+.playing .deck .lamp { fill: #ff4d5e; }
+.deck .arm { fill: #d9d5df; stroke: #d9d5df; stroke-width: 5; transform-origin: 308px 52px; transition: transform 0.8s ease-in-out; }
+.deck .arm rect, .deck .arm circle { stroke: none; }
+.playing .deck .arm { transform: rotate(33deg); }
+.deck img { position: absolute; left: 17.22%; top: 21.11%; width: 43.33%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
 h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.035em; }
 .lead { max-width: 36rem; margin: 0.8rem 0 1.4rem; font-size: 1.15rem; line-height: 1.5; color: var(--dim); }
 
@@ -169,12 +182,12 @@ footer { color: var(--dim); font-size: 0.9375rem; }
 .now-foot .controls { grid-column: 2; }
 .now-foot .t-time { justify-self: end; color: rgba(255, 255, 255, 0.78); }
 
-/* ---------- Music: a cassette whose reels turn while the song plays ---------- */
-.tape { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
-.tape svg { flex: none; width: 3rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.tape .names { font-size: 0.8125rem; line-height: 1.3; }
-.reel { stroke-width: 3; stroke-dasharray: 2.6 1.6; transform-box: fill-box; transform-origin: center; }
-aside .tape { margin-top: auto; padding: 0.7rem; }
+/* ---------- Music: a small record that turns while the song plays ---------- */
+.song { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.song svg { flex: none; width: 2.25rem; }
+.song .names { font-size: 0.8125rem; line-height: 1.3; }
+.disc { transform-origin: center; }
+aside .song { margin-top: auto; padding: 0.7rem; }
 
 @media (min-width: 1000px) {
   .tiles { grid-template-columns: 1fr 1fr; }
@@ -188,6 +201,9 @@ aside .tape { margin-top: auto; padding: 0.7rem; }
 @media (max-width: 1099px) {
   #player .t-time { display: none; }
 }
+@media (max-width: 999px) {
+  .deck { width: 16rem; }
+}
 /* Phones and small tablets: the menu folds into a top bar */
 @media (max-width: 819px) {
   :root { --player: 4.5rem; }
@@ -200,7 +216,7 @@ aside .tape { margin-top: auto; padding: 0.7rem; }
   .tools { top: 0.5rem; right: 3.6rem; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   main { margin-left: 0; padding-top: 1.5rem; }
   #beranda { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  #beranda img { width: 8.5rem; height: 8.5rem; }
+  .deck { width: 20rem; }
   #products-container { gap: 0.25rem; }
   .card { padding: 0.6rem; }
   #player { grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0 0.6rem 0 0.8rem; }
@@ -218,15 +234,17 @@ aside .tape { margin-top: auto; padding: 0.7rem; }
   /* the preview gives way when the explanation needs the room */
   .now-side .cover { width: 100%; flex: 0 1 min(58vw, 45svh); min-height: 6.5rem; border-radius: 12px; }
   .now-side .art { aspect-ratio: auto; height: 100%; }
-  aside .tape { display: none; }
+  aside .song { display: none; }
   .now-side .art img, .now-side .art img[src$=".svg"] { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 }
 
 /* The logo strokes move like an equalizer while playing */
 .logo path { transform-box: fill-box; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .reel { animation: spin 3s linear infinite paused; }
-  .music .reel { animation-play-state: running; }
+  .disc { animation: spin 3s linear infinite paused; }
+  .music .disc { animation-play-state: running; }
+  .turn { animation: spin 9s linear infinite paused; }
+  .playing .turn { animation-play-state: running; }
   .playing .logo path { animation: beat 0.9s ease-in-out infinite alternate; }
   .playing .logo path:nth-child(2) { animation-duration: 0.65s; }
   .playing .logo path:nth-child(3) { animation-duration: 1.1s; }
@@ -235,7 +253,7 @@ aside .tape { margin-top: auto; padding: 0.7rem; }
 @keyframes beat { from { transform: scaleY(0.7); } to { transform: scaleY(1.45); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  :root, #lyrics span { transition: none; }
+  :root, #lyrics span, .deck .arm { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   :root { --bar: #17141b; }

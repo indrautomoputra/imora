@@ -166,8 +166,8 @@ if (music.src) {
   audio.volume = 0.35;
   audio.onplay = audio.onpause = () => document.documentElement.classList.toggle("music", !audio.paused);
   audio.onerror = dropMusic;
-  all(".tape", el => {
-    el.innerHTML = '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="4"/><rect x="8" y="8" width="32" height="13" rx="6.5"/><circle class="reel" cx="15" cy="14.5" r="4"/><circle class="reel" cx="33" cy="14.5" r="4"/><path d="M12 31l3-6h18l3 6"/></svg><span class="names"><strong></strong><span></span></span>';
+  all(".song", el => {
+    el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
     el.querySelector("strong").textContent = music.title;
     el.querySelector(".names span").textContent = music.artist;
   });
@@ -189,7 +189,7 @@ function waitForClick() {
 function dropMusic() {
   audio = null;
   document.documentElement.classList.remove("music");
-  all(".tape, [data-act=music]", el => { el.hidden = true; });
+  all(".song, [data-act=music]", el => { el.hidden = true; });
 }
 
 function toggleMusic() {
