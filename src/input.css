@@ -124,6 +124,9 @@ summary { font-weight: 600; cursor: pointer; }
 .contacts { display: grid; gap: 1rem 2rem; margin-top: 1.25rem; }
 .contacts span { display: block; font-size: 0.9375rem; }
 .contacts a { font-weight: 500; overflow-wrap: anywhere; }
+.socials { display: flex; gap: 0.25rem; margin: 1rem 0 0 -0.7rem; }
+.socials a { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; }
+.socials a:hover { background: var(--hover); }
 footer { color: var(--dim); font-size: 0.9375rem; }
 
 /* ---------- Player bar ---------- */
