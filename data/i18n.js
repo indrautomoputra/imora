@@ -8,6 +8,8 @@ const en = {
     kontak: "Contact"
   },
   playAll: "Play portfolio",
+  viewProject: "Project",
+  viewSong: "Song",
   lihat: "Open project",
   labels: {
     menu: "Menu",

@@ -93,7 +93,7 @@ function switchLang() {
 }
 
 // ---------- Player: steps through the projects, each as long as its song ----------
-const TRACK_SECONDS = 14; // one round of the description; also the length of a project when no song is set
+const TRACK_SECONDS = 14; // the length of a project when no song is set
 const now = document.getElementById("now");
 // track -1 is the opening song (`opening` in data/portfolio-data.js), which belongs to no project
 let track = opening.src ? -1 : 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
@@ -113,8 +113,7 @@ function showTrack() {
   all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="880" height="880" /></span>' : coverOf(p); });
   all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
   const desc = intro ? document.querySelector(".lead").textContent : tr(`products.${track}.desc`) || p.desc;
-  // one "lyric" line per phrase of the description
-  document.getElementById("lyrics").innerHTML = desc.split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
+  document.getElementById("desc").textContent = desc;
   all(".card", (el, i) => el.classList.toggle("current", i === track));
   showState();
   showTime();
@@ -137,15 +136,12 @@ function showState() {
 }
 
 function showTime() {
-  const length = song && audio.duration || TRACK_SECONDS, part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  const length = song && audio.duration || TRACK_SECONDS;
   document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
   all(".t-now", el => { el.textContent = clock(elapsed); });
   all(".t-length", el => { el.textContent = clock(length); });
   all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
-  const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
-  if (line.classList.contains("on")) return;
-  [...lines].forEach(l => l.classList.toggle("on", l === line));
-  if (playing && now.open) line.scrollIntoView({ block: "nearest" }); // follows along when the text does not fit
+  showLyrics();
 }
 
 function go(i) {
@@ -186,7 +182,78 @@ function loadSong() {
   } else if (song === opening) song = null;
   showSong();
 }
+// Moves like the lyrics of imora-music: words fill and lift as they are sung, the other lines blur with their
+// distance, and the text scrolls half a second ahead with the lower lines trailing
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function showLyrics() {
+  const box = document.getElementById("lyrics"), lines = [...box.children], now = elapsed + 0.115;
+  if (!lines.length || !box.clientHeight) return;
+  const at = time => lines.findLastIndex(l => l.dataset.t <= time), active = at(now), next = Math.max(0, at(now + 0.5));
+  if (box.dataset.active !== String(active)) {
+    box.dataset.active = active;
+    lines.forEach((l, i) => {
+      l.classList.toggle("on", i === active);
+      l.dataset.far = Math.min(4, Math.abs(i - active));
+      if (i !== active) l.querySelectorAll(".sung").forEach(w => w.classList.remove("sung"));
+    });
+  }
+  if (active >= 0) lines[active].querySelectorAll("b").forEach(w => {
+    const { t, secs } = w.dataset;
+    w.style.setProperty("--p", Math.max(0, Math.min(1, (now - t + secs * 0.1) / (secs * 1.6))));
+    w.classList.toggle("sung", now >= t);
+  });
+  if (box.dataset.next === String(next)) return;
+  const first = !box.dataset.next, from = box.scrollTop;
+  box.dataset.next = next;
+  box.scrollTop = lines[next].offsetTop - box.clientHeight * 0.37;
+  const moved = box.scrollTop - from;
+  if (first || !moved || calm.matches) return;
+  lines.forEach((l, i) => l.animate({ translate: [`0 ${moved}px`, "0 0"] }, { duration: 750 + 50 * Math.max(0, Math.min(6, i - next)), easing: "cubic-bezier(0.86, 0, 0.2, 1)", composite: "add" }));
+}
+
+// Timed lyrics are optional: a .lrc file with the same name next to the MP3
+async function loadLyrics() {
+  const from = song, box = document.getElementById("lyrics");
+  let text = "";
+  box.replaceChildren();
+  delete box.dataset.active;
+  delete box.dataset.next;
+  try {
+    const res = from && await fetch(from.src.replace(/\.\w+$/, ".lrc"));
+    if (res && res.ok) text = await res.text();
+  } catch (e) {} // no lyrics then
+  if (from !== song) return; // another song started meanwhile
+  const rows = [...text.matchAll(/^\[(\d+):([\d.]+)\](.*)$/gm)].map(m => ({ t: m[1] * 60 + +m[2], text: m[3].trim() }));
+  box.replaceChildren(...rows.flatMap((row, i) => {
+    if (!row.text) return []; // an empty row only ends the one before it
+    const line = document.createElement("span");
+    // "<00:12.30>word <00:12.80>word <00:13.40>": a time before each word, and one more where the last word ends
+    let words = [...row.text.matchAll(/<(\d+):([\d.]+)>([^<]*)/g)].map(m => ({ t: m[1] * 60 + +m[2], text: m[3].trim() }));
+    if (words.length) words = words.map((w, k) => ({ ...w, secs: (words[k + 1] || { t: w.t + 0.4 }).t - w.t })).filter(w => w.text);
+    else { // no time per word: they share the line's time by their length
+      const secs = Math.min((rows[i + 1] ? rows[i + 1].t : Infinity) - row.t, Math.max(1.2, row.text.length * 0.14)), letters = row.text.replace(/\s/g, "").length;
+      let t = row.t;
+      words = row.text.split(/\s+/).map(text => { const w = { t, text, secs: secs * text.length / letters }; t += w.secs; return w; });
+    }
+    line.dataset.t = row.t;
+    line.append(...words.flatMap(({ t, text, secs }) => {
+      const word = document.createElement("b");
+      word.textContent = text;
+      Object.assign(word.dataset, { t, secs: Math.max(0.05, secs) });
+      return [word, " "];
+    }));
+    return line;
+  }));
+
+  showTime();
+}
 function showSong() {
+  loadLyrics();
+  all(".views", el => { el.hidden = !song; });
+  setView(view);
+  const album = document.getElementById("album");
+  album.hidden = !song;
+  if (song) album.src = song.src.replace(/\.\w+$/, ".jpg"); // optional too, like the lyrics
   all(".song", el => {
     el.hidden = !song;
     if (!song) return;
@@ -222,8 +289,20 @@ function switchTheme() {
   showState();
 }
 
+// The player shows either the project or its song: album cover and lyrics
+let view = "project"; // the visitor's choice; without a song there is only the project
+function setView(to) {
+  view = to;
+  now.dataset.view = song ? view : "project";
+  all("[data-act=view]", el => el.setAttribute("aria-pressed", el.dataset.to === view));
+  delete document.getElementById("lyrics").dataset.next; // hidden lyrics have no height, so find the line again
+  showLyrics();
+}
+document.getElementById("album").onerror = e => { e.target.hidden = true; };
+
 function openNow() {
   if (!now.open) now.showModal();
+  setView(view);
   setPlaying(true);
 }
 function closeNow() { now.close(); }
@@ -248,6 +327,7 @@ const actions = {
   start: () => { if (track < 0) go(0); openNow(); },
   open: openNow,
   close: closeNow,
+  view: el => setView(el.dataset.to),
   theme: switchTheme,
   music: toggleMusic,
   pick: el => { go(+el.dataset.i); openNow(); }
