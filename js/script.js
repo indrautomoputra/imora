@@ -93,7 +93,7 @@ function switchLang() {
 }
 
 // ---------- Player: steps through the projects, each as long as its song ----------
-const TRACK_SECONDS = 14; // one round of the description; also the length of a project when no song is set
+const TRACK_SECONDS = 14; // the length of a project when no song is set
 const now = document.getElementById("now");
 // track -1 is the opening song (`opening` in data/portfolio-data.js), which belongs to no project
 let track = opening.src ? -1 : 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
@@ -113,8 +113,7 @@ function showTrack() {
   all(".cover", el => { el.innerHTML = intro ? '<span class="art"><img class="photo" src="assets/images/profile.jpg" alt="" width="880" height="880" /></span>' : coverOf(p); });
   all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
   const desc = intro ? document.querySelector(".lead").textContent : tr(`products.${track}.desc`) || p.desc;
-  // one "lyric" line per phrase of the description
-  document.getElementById("lyrics").innerHTML = desc.split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
+  document.getElementById("desc").textContent = desc;
   all(".card", (el, i) => el.classList.toggle("current", i === track));
   showState();
   showTime();
@@ -137,15 +136,17 @@ function showState() {
 }
 
 function showTime() {
-  const length = song && audio.duration || TRACK_SECONDS, part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  const length = song && audio.duration || TRACK_SECONDS;
   document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
   all(".t-now", el => { el.textContent = clock(elapsed); });
   all(".t-length", el => { el.textContent = clock(length); });
   all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
-  const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
-  if (line.classList.contains("on")) return;
-  [...lines].forEach(l => l.classList.toggle("on", l === line));
-  if (playing && now.open) line.scrollIntoView({ block: "nearest" }); // follows along when the text does not fit
+  const lines = [...document.getElementById("lyrics").children], line = lines.filter(l => l.dataset.t <= elapsed).pop();
+  if (line) line.style.setProperty("--sung", Math.min(1, (elapsed - line.dataset.t) / (line.dataset.end - line.dataset.t)));
+  if (!lines.length || line && line.classList.contains("on")) return;
+  lines.forEach(l => l.classList.toggle("on", l === line));
+  const box = document.getElementById("lyrics");
+  box.scrollTop = line ? line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 : 0;
 }
 
 function go(i) {
@@ -186,7 +187,32 @@ function loadSong() {
   } else if (song === opening) song = null;
   showSong();
 }
+// Timed lyrics are optional: a .lrc file with the same name next to the MP3
+async function loadLyrics() {
+  const from = song, box = document.getElementById("lyrics");
+  let text = "";
+  box.replaceChildren();
+  try {
+    const res = from && await fetch(from.src.replace(/\.\w+$/, ".lrc"));
+    if (res && res.ok) text = await res.text();
+  } catch (e) {} // no lyrics then
+  if (from !== song) return; // another song started meanwhile
+  const rows = [...text.matchAll(/^\[(\d+):([\d.]+)\](.*)$/gm)].map(m => ({ t: m[1] * 60 + +m[2], text: m[3].trim() }));
+  box.replaceChildren(...rows.flatMap((row, i) => {
+    if (!row.text) return []; // an empty row only ends the one before it
+    const line = document.createElement("span"), words = document.createElement("b");
+    // shortcut: the file has no time per word, so the pace inside a line is a guess from its length; use per-word times if that is not close enough
+    const end = Math.min(rows[i + 1] ? rows[i + 1].t : Infinity, row.t + Math.max(1.2, row.text.length * 0.14));
+    Object.assign(line.dataset, { t: row.t, end });
+    words.textContent = row.text;
+    line.append(words);
+    return line;
+  }));
+
+  showTime();
+}
 function showSong() {
+  loadLyrics();
   all(".song", el => {
     el.hidden = !song;
     if (!song) return;
@@ -224,6 +250,7 @@ function switchTheme() {
 
 function openNow() {
   if (!now.open) now.showModal();
+  all("#lyrics .on", el => el.classList.remove("on")); // the closed player has no height, so scroll to the line again
   setPlaying(true);
 }
 function closeNow() { now.close(); }
