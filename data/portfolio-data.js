@@ -3,7 +3,7 @@ const profile = {
     { label: "Tahun Pengalaman", value: "11+" },
     { label: "Penugasan", value: "41+" },
     { label: "Pelatihan", value: "20+" },
-    { label: "Produk", value: "14" }
+    { label: "Produk", value: "13" }
   ],
   // Quick facts in the About section; en.facts translates them by index
   facts: [
@@ -86,6 +86,5 @@ const products = [
   { name: "ENA Toolkit", img: "ena-toolkit.webp", year: 2026, url: "https://ena.im-pmisulsel.site/", type: "aplikasi", desc: "Alat bantu asesmen kebutuhan darurat (ENA) langkah demi langkah untuk pelatihan PMI: dari tujuan, data, analisis, hingga laporan siap cetak." },
   { name: "AIOT IMORA", img: "aiot-imora.webp", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." },
   { name: "EOC PMI Sulawesi Selatan", img: "eoc.webp", year: 2026, url: "https://eoc.im-pmisulsel.site/", type: "aplikasi", desc: "Aplikasi laporan situasi bencana PMI se-Sulawesi Selatan: lapor dari HP meski tanpa sinyal, pengesahan oleh posko provinsi, serta dashboard dan rekap otomatis. Perlu akun." },
-  { name: "Situs IM PMI Sulawesi Selatan", img: "im-pmisulsel.webp", year: 2026, url: "https://im-pmisulsel.site/", type: "situs", desc: "Situs pengenalan kerja Information Management PMI Sulawesi Selatan: alur dari kabar lapangan menjadi keputusan, linimasa bencana 2018–2026, dan jejaring lembaganya." },
-  { name: "Template Kerja Tim IM PMI", img: "kanban-template.webp", year: 2026, url: "https://github.com/indrautomoputra/kanban-template", type: "template", desc: "Template GitHub untuk tim IM saat latihan atau operasi respons bencana: formulir tugas, papan Kanban dengan progres otomatis, struktur folder, dan panduan singkat." }
+  { name: "Situs IM PMI Sulawesi Selatan", img: "im-pmisulsel.webp", year: 2026, url: "https://im-pmisulsel.site/", type: "situs", desc: "Situs pengenalan kerja Information Management PMI Sulawesi Selatan: alur dari kabar lapangan menjadi keputusan, linimasa bencana 2018–2026, dan jejaring lembaganya." }
 ];

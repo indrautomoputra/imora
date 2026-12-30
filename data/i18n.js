@@ -27,7 +27,7 @@ const en = {
   },
   keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
   sertifikatSub: "2 competency certifications and 13 selected trainings out of 20+ completed.",
-  portofolioSub: "14 products - dashboards, infographics, mapping, web apps, e-learning, a website, a style guide, a team template, and a Windows tool.",
+  portofolioSub: "13 products - dashboards, infographics, mapping, web apps, e-learning, a website, a style guide, and a Windows tool.",
   kontakSub: "For collaboration, further information, or humanitarian data needs.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
   tentangTitle: "About Me",
@@ -80,8 +80,7 @@ const en = {
     { name: "ENA Toolkit", desc: "Step-by-step Emergency Needs Assessment (ENA) helper for PMI training: from objectives, data, and analysis to a print-ready report." },
     { name: "AIOT IMORA", desc: "One-run Windows tool for setting up a laptop: install many apps at once, remove bloatware, apply optimizations, and manage Windows updates." },
     { name: "PMI South Sulawesi EOC", desc: "Disaster situation reporting app for PMI across South Sulawesi: report from a phone even without signal, approval by the provincial command post, and automatic dashboards and recaps. Account required." },
-    { name: "PMI South Sulawesi IM Website", desc: "Website introducing Information Management at PMI South Sulawesi: how field reports become decisions, a 2018–2026 disaster timeline, and its network of partner organizations." },
-    { name: "PMI IM Team Work Template", desc: "GitHub template for IM teams during disaster response training or operations: task forms, a Kanban board with automatic progress, a folder structure, and short guides." }
+    { name: "PMI South Sulawesi IM Website", desc: "Website introducing Information Management at PMI South Sulawesi: how field reports become decisions, a 2018–2026 disaster timeline, and its network of partner organizations." }
   ],
   types: {
     infografis: "infographic",
