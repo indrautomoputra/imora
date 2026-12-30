@@ -35,20 +35,18 @@ function renderCerts() {
   ).join("");
 }
 
+const metaOf = p => {
+  const type = tr(`types.${p.type}`) || p.type;
+  return `${type[0].toUpperCase()}${type.slice(1)} • ${p.year}`;
+};
+const coverOf = p => `<span class="art" style="--c:${p.color}"><img src="assets/previews/${p.img}" alt="" width="800" height="500" /></span>`;
+
 function renderProducts() {
-  const view = tr("lihat") || "Buka proyek";
-  document.getElementById("products-container").innerHTML = products.map((p, i) => {
-    const name = tr(`products.${i}.name`) || p.name;
-    // the title link covers the whole card (see .card a::after)
-    const title = p.url !== "#" ? `<a href="${p.url}" ${newTab}>${name}</a>` : name;
-    return `<article class="card">
-      <img src="assets/previews/${p.img}" alt="" width="800" height="500" loading="lazy" />
-      <p class="meta">${tr(`types.${p.type}`) || p.type}, ${p.year}</p>
-      <h3>${title}</h3>
-      <p>${tr(`products.${i}.desc`) || p.desc}</p>
-      ${p.url !== "#" ? `<span class="open" aria-hidden="true">${view}</span>` : ""}
-    </article>`;
-  }).join("");
+  document.getElementById("products-container").innerHTML = products.map((p, i) => `<article class="card">
+      ${coverOf(p)}
+      <h3><button type="button" data-act="pick" data-i="${i}">${tr(`products.${i}.name`) || p.name}</button></h3>
+      <p>${metaOf(p)}</p>
+    </article>`).join("");
 }
 
 function renderWorks() {
@@ -58,7 +56,7 @@ function renderWorks() {
       ? `<p class="links">${w.links.map(l => `<a href="${l.url}" ${newTab}>${l.name}</a>`).join("")}</p>`
       : "";
     return `<li>
-      <h4>${w.url !== "#" ? `<a href="${w.url}" ${newTab}>${name}</a>` : name}</h4><span class="meta">${w.year}</span>
+      <h4>${w.url !== "#" ? `<a href="${w.url}" ${newTab}>${name}</a>` : name}</h4><span class="year">${w.year}</span>
       <p>${tr(`works.${i}.desc`) || w.desc}</p>${links}
     </li>`;
   }).join("");
@@ -72,13 +70,17 @@ function applyLang() {
     el.textContent = tr(el.dataset.i18n) || el.dataset.i18nId;
   });
 
-  document.getElementById("lang-toggle").textContent = currentLang === "id" ? "EN" : "ID";
+  const toggle = document.getElementById("lang-toggle");
+  toggle.textContent = currentLang === "id" ? "English" : "Bahasa Indonesia";
+  toggle.lang = currentLang === "id" ? "en" : "id";
+  document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", label(el.dataset.label)));
 
   renderStats();
   renderSkills();
   renderCerts();
   renderProducts();
   renderWorks();
+  showTrack();
 }
 
 function switchLang() {
@@ -88,5 +90,95 @@ function switchLang() {
   applyLang();
 }
 
+// ---------- Player: steps through the projects, TRACK_SECONDS each ----------
+const TRACK_SECONDS = 14;
+const now = document.getElementById("now");
+let track = 0, elapsed = 0, playing = false, lastFrame = 0;
+
+const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup" };
+const label = key => tr(`labels.${key}`) || labelsId[key];
+const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+const clock = s => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+
+function showTrack() {
+  const p = products[track];
+  document.documentElement.style.setProperty("--c", p.color);
+  all(".t-name", el => { el.textContent = tr(`products.${track}.name`) || p.name; });
+  all(".t-meta", el => { el.textContent = metaOf(p); });
+  all(".cover", el => { el.innerHTML = coverOf(p); });
+  all(".t-link", el => { el.hidden = p.url === "#"; el.href = p.url; });
+  // one "lyric" line per phrase of the description
+  document.getElementById("lyrics").innerHTML = (tr(`products.${track}.desc`) || p.desc).split(/(?<=[,:.])\s+/).map(l => `<span>${l}</span>`).join(" ");
+  all(".card", (el, i) => el.classList.toggle("current", i === track));
+  showState();
+  showTime();
+}
+
+function showState() {
+  document.documentElement.classList.toggle("playing", playing);
+  all("[data-act=toggle]", el => {
+    el.setAttribute("aria-label", label(playing ? "pause" : "play"));
+    el.querySelector("use").setAttribute("href", playing ? "#i-pause" : "#i-play");
+  });
+}
+
+function showTime() {
+  const part = elapsed / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  document.documentElement.style.setProperty("--p", part);
+  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(TRACK_SECONDS)}`; });
+  [...lines].forEach((l, i) => l.classList.toggle("on", i === Math.min(lines.length - 1, Math.floor(part * lines.length))));
+}
+
+function go(i) {
+  track = (i + products.length) % products.length;
+  elapsed = 0;
+  showTrack();
+  document.querySelector(".now-body").scrollTop = 0;
+}
+
+function setPlaying(on) {
+  if (on && !playing) { lastFrame = performance.now(); requestAnimationFrame(tick); }
+  playing = on;
+  showState();
+}
+
+function tick(t) {
+  if (!playing) return;
+  elapsed += Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
+  lastFrame = t;
+  if (elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
+  requestAnimationFrame(tick);
+}
+
+function setMenu(open) {
+  document.querySelector("aside").classList.toggle("open", open);
+  document.getElementById("menu-toggle").setAttribute("aria-expanded", open);
+}
+
+const actions = {
+  prev: () => go(track - 1),
+  next: () => go(track + 1),
+  toggle: () => setPlaying(!playing),
+  open: () => { now.showModal(); setPlaying(true); },
+  close: () => now.close(),
+  pick: el => { go(+el.dataset.i); actions.open(); }
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (el) actions[el.dataset.act](el);
+});
+document.getElementById("menu-toggle").onclick = e => setMenu(e.currentTarget.getAttribute("aria-expanded") !== "true");
+document.getElementById("menu").onclick = e => { if (e.target.closest("a")) setMenu(false); };
+
+// Marks the menu item of the section in view; the last section is too short to reach the top
+const sections = [...document.querySelectorAll("main > section")];
+function markMenu() {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const here = atEnd ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top < innerHeight * 0.25) || sections[0];
+  all("#menu a", a => { if (a.hash === `#${here.id}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+}
+addEventListener("scroll", markMenu, { passive: true });
+
 document.getElementById("year").textContent = new Date().getFullYear();
 applyLang();
+markMenu();

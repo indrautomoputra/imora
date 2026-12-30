@@ -5,7 +5,7 @@ Portfolio website: web apps and dashboards, mostly for humanitarian work.
 ## Stack
 
 - HTML + vanilla JS + Tailwind CSS v3 (CLI build)
-- Plain light page: coding projects first, other work in one short section
+- Laid out like a music player: projects as covers, a player bar, and a "now playing" view (no sound)
 - Dual-language (ID/EN)
 - CV: `cv/cv.html` → `assets/CV-Indra-Utomo-Putra-Syarif.pdf`, downloaded from the unlinked address `/cv`
 

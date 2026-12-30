@@ -35,22 +35,23 @@ const certs = [
 ];
 
 // Coding projects, in display order.
-// img: file in assets/previews (screenshot .webp, or .svg logo when the site is offline); url "#" hides the link
+// img: file in assets/previews (screenshot .webp, or .svg logo when the site is offline); url "#" hides the link;
+// color: cover and page backdrop while the project plays (dark enough for white text)
 const products = [
-  { name: "EOC PMI Sulawesi Selatan", img: "eoc.webp", year: 2026, url: "https://eoc.im-pmisulsel.site/", type: "aplikasi", desc: "Aplikasi laporan situasi bencana PMI se-Sulawesi Selatan: lapor dari HP meski tanpa sinyal, pengesahan oleh posko provinsi, serta dashboard dan rekap otomatis. Perlu akun." },
+  { name: "EOC PMI Sulawesi Selatan", img: "eoc.webp", color: "#1f5aa6", year: 2026, url: "https://eoc.im-pmisulsel.site/", type: "aplikasi", desc: "Aplikasi laporan situasi bencana PMI se-Sulawesi Selatan: lapor dari HP meski tanpa sinyal, pengesahan oleh posko provinsi, serta dashboard dan rekap otomatis. Perlu akun." },
   // Figures are a snapshot of the live dashboard (20 Dec 2026), rounded down
-  { name: "Dashboard Operasi Kekeringan PMI 2026", img: "kekeringan.webp", year: 2026, url: "https://kekeringan.im-pmisulsel.site/", type: "dashboard", desc: "Dashboard interaktif operasi kekeringan PMI se-Indonesia tahun 2026: 8.500+ kegiatan, 47 juta+ liter air bersih, dan 2,6 juta+ penerima manfaat di 128 kabupaten/kota, 20 provinsi." },
-  { name: "ENA Toolkit", img: "ena-toolkit.webp", year: 2026, url: "https://ena.im-pmisulsel.site/", type: "aplikasi", desc: "Alat bantu asesmen kebutuhan darurat (ENA) langkah demi langkah untuk pelatihan PMI: dari tujuan, data, analisis, hingga laporan siap cetak." },
-  { name: "RC Style Guide", img: "rc-style-guide.webp", year: 2026, url: "https://style.im-pmisulsel.site/", type: "panduan", desc: "Panduan gaya UI publik yang siap dipakai AI: token desain, komponen siap salin, serta pustaka ikon SVG antarmuka dan kemanusiaan." },
-  { name: "E-Learning IM Cell PMI", img: "elearning.webp", year: 2026, url: "https://elearning.im-pmisulsel.site/", type: "aplikasi", desc: "Platform pembelajaran Information Management untuk Tim IM Cell PMI. Praktik langsung, berguna di posko." },
-  { name: "Latih", img: "latih.webp", year: 2026, url: "https://latih.simple-score.web.id/", type: "aplikasi", desc: "Aplikasi latihan PMR Wira menuju BAKKO 2027: kuis dan try-out dengan pembahasan, penilaian praktik, dan pemantauan kesiapan peserta." },
-  { name: "Simple Score", img: "simple-score.svg", year: 2026, url: "#", type: "aplikasi", desc: "Aplikasi skoring & pengaturan peminjaman berbasis web (React, Node.js, PostgreSQL)." },
-  { name: "Jotly", img: "jotly.webp", year: 2026, url: "https://jotly.imora.site/", type: "aplikasi", desc: "Workspace pribadi berbasis web untuk mencatat dan mengatur pekerjaan di satu tempat." },
-  { name: "Situs IM PMI Sulawesi Selatan", img: "im-pmisulsel.webp", year: 2026, url: "https://im-pmisulsel.site/", type: "situs", desc: "Situs pengenalan kerja Information Management PMI Sulawesi Selatan: alur dari kabar lapangan menjadi keputusan, linimasa bencana 2018–2026, dan jejaring lembaganya." },
-  { name: "AIOT IMORA", img: "aiot-imora.webp", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." }
+  { name: "Dashboard Operasi Kekeringan PMI 2026", img: "kekeringan.webp", color: "#b4532a", year: 2026, url: "https://kekeringan.im-pmisulsel.site/", type: "dashboard", desc: "Dashboard interaktif operasi kekeringan PMI se-Indonesia tahun 2026: 8.500+ kegiatan, 47 juta+ liter air bersih, dan 2,6 juta+ penerima manfaat di 128 kabupaten/kota, 20 provinsi." },
+  { name: "ENA Toolkit", img: "ena-toolkit.webp", color: "#0f766e", year: 2026, url: "https://ena.im-pmisulsel.site/", type: "aplikasi", desc: "Alat bantu asesmen kebutuhan darurat (ENA) langkah demi langkah untuk pelatihan PMI: dari tujuan, data, analisis, hingga laporan siap cetak." },
+  { name: "RC Style Guide", img: "rc-style-guide.webp", color: "#c0232f", year: 2026, url: "https://style.im-pmisulsel.site/", type: "panduan", desc: "Panduan gaya UI publik yang siap dipakai AI: token desain, komponen siap salin, serta pustaka ikon SVG antarmuka dan kemanusiaan." },
+  { name: "E-Learning IM Cell PMI", img: "elearning.webp", color: "#8b2f6b", year: 2026, url: "https://elearning.im-pmisulsel.site/", type: "aplikasi", desc: "Platform pembelajaran Information Management untuk Tim IM Cell PMI. Praktik langsung, berguna di posko." },
+  { name: "Latih", img: "latih.webp", color: "#a8620f", year: 2026, url: "https://latih.simple-score.web.id/", type: "aplikasi", desc: "Aplikasi latihan PMR Wira menuju BAKKO 2027: kuis dan try-out dengan pembahasan, penilaian praktik, dan pemantauan kesiapan peserta." },
+  { name: "Simple Score", img: "simple-score.svg", color: "#3346a3", year: 2026, url: "#", type: "aplikasi", desc: "Aplikasi skoring & pengaturan peminjaman berbasis web (React, Node.js, PostgreSQL)." },
+  { name: "Jotly", img: "jotly.webp", color: "#3f7a45", year: 2026, url: "https://jotly.imora.site/", type: "aplikasi", desc: "Workspace pribadi berbasis web untuk mencatat dan mengatur pekerjaan di satu tempat." },
+  { name: "Situs IM PMI Sulawesi Selatan", img: "im-pmisulsel.webp", color: "#2c6c99", year: 2026, url: "https://im-pmisulsel.site/", type: "situs", desc: "Situs pengenalan kerja Information Management PMI Sulawesi Selatan: alur dari kabar lapangan menjadi keputusan, linimasa bencana 2018–2026, dan jejaring lembaganya." },
+  { name: "AIOT IMORA", img: "aiot-imora.webp", color: "#5b5f77", year: 2026, url: "https://github.com/indrautomoputra/aiot_imora", type: "aplikasi", desc: "Alat Windows sekali jalan untuk menyiapkan laptop: pasang banyak aplikasi sekaligus, bersihkan aplikasi bawaan, terapkan optimasi, dan atur pembaruan Windows." }
 ];
 
-// Work without code, shown as a short list under "Selain ngoding"
+// Work without code, shown as a short list under "Tentang"
 const works = [
   { name: "Dashboard Pelatihan PMI Provinsi Sulsel", year: "2023–2024", url: "#", desc: "Dashboard monitoring pelatihan KSR PMI berbasis Google Sites.", links: [
     { name: "Diklat KSR Jeneponto", url: "https://sites.google.com/view/diklat-ksr-pmi-jeneponto/peserta" },

@@ -1,11 +1,23 @@
 const en = {
-  nav: ["Projects", "Beyond code", "About", "Contact"],
+  nav: ["Home", "About", "Skills", "Portfolio", "Contact"],
   heroSub: "I build web apps and dashboards, mostly to support humanitarian work at PMI (Indonesian Red Cross) South Sulawesi.",
   sections: {
-    proyek: "Projects",
-    lainnya: "Beyond code",
+    portofolio: "Portfolio",
     tentang: "About",
+    keahlian: "Skills",
     kontak: "Contact"
+  },
+  playAll: "Play portfolio",
+  lihat: "Open project",
+  labels: {
+    menu: "Menu",
+    player: "Project player",
+    prev: "Previous project",
+    next: "Next project",
+    play: "Play",
+    pause: "Pause",
+    details: "Show project details",
+    close: "Close"
   },
   lainnyaSub: "I joined PMI in 2015 and have been on the staff of PMI South Sulawesi since May 2022, handling information management, disaster response, and training.",
   water: {
@@ -66,8 +78,7 @@ const en = {
     aplikasi: "app",
     panduan: "guide",
     situs: "website"
-  },
-  lihat: "Open project"
+  }
 };
 
 let currentLang = "id";
