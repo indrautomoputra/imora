@@ -35,7 +35,8 @@ const certs = [
 ];
 
 // One song per project. Put the MP3 files in assets/audio/ and fill in the row, for example
-// { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama band" }. Without src the project plays silently.
+// { src: "assets/audio/lagu.mp3", title: "Judul lagu", artist: "Nama band" }. Without src the song that is playing goes on.
+// The first row is the opening song. A song changes with its project, every TRACK_SECONDS (js/script.js).
 // The names on the left must match `name` in `products` below.
 const songs = {
   "EOC PMI Sulawesi Selatan":              { src: "", title: "", artist: "" },

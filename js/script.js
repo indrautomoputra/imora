@@ -92,7 +92,7 @@ function switchLang() {
   applyLang();
 }
 
-// ---------- Player: steps through the projects, each as long as its song or TRACK_SECONDS ----------
+// ---------- Player: steps through the projects, TRACK_SECONDS each ----------
 const TRACK_SECONDS = 14;
 const now = document.getElementById("now");
 let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
@@ -135,9 +135,9 @@ function showState() {
 }
 
 function showTime() {
-  const length = trackLength(), part = (elapsed % TRACK_SECONDS) / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
-  document.documentElement.style.setProperty("--p", Math.min(1, elapsed / length));
-  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(length)}`; });
+  const part = elapsed / TRACK_SECONDS, lines = document.getElementById("lyrics").children;
+  document.documentElement.style.setProperty("--p", part);
+  all(".t-time", el => { el.textContent = `${clock(elapsed)} / ${clock(TRACK_SECONDS)}`; });
   const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
   if (line.classList.contains("on")) return;
   [...lines].forEach(l => l.classList.toggle("on", l === line));
@@ -160,22 +160,24 @@ function setPlaying(on) {
   syncMusic();
 }
 
-// ---------- Music: each project has its own song (`songs` in data/portfolio-data.js) and lasts as long as it ----------
+// ---------- Music: each project has its own song (`songs` in data/portfolio-data.js) ----------
 const audio = new Audio(), hasMusic = Object.values(songs).some(s => s.src);
-let song = null; // the song of the current project; without one the project lasts TRACK_SECONDS
+let song = null; // the song that plays now
 audio.volume = 0.35;
-audio.onplay = audio.onpause = audio.onvolumechange = () => document.documentElement.classList.toggle("music", !audio.paused && !audio.muted);
-audio.onended = () => go(track + 1);
-audio.onerror = () => { song = null; elapsed = 0; audio.pause(); showSong(); }; // file missing: go on without it
+audio.loop = true;
+audio.onplay = audio.onpause = () => document.documentElement.classList.toggle("music", !audio.paused);
+audio.onerror = () => { song = null; audio.pause(); showSong(); }; // file missing: go on without it
 all(".song", el => {
   el.innerHTML = '<svg class="disc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b0a0c"/><circle cx="16" cy="16" r="14" fill="none" stroke="#8d8796" stroke-dasharray="14 30"/><circle cx="16" cy="16" r="10" fill="none" stroke="#8d8796" stroke-dasharray="10 21.4"/><circle cx="16" cy="16" r="6" fill="#e4002b"/><circle cx="16" cy="16" r="1.5" fill="#fff"/></svg><span class="names"><strong></strong><span></span></span>';
 });
 all("[data-act=music]", el => { el.hidden = !hasMusic; });
 
+// A project without a song keeps the one that is playing
 function loadSong() {
-  const s = songs[products[track].name];
-  song = s && s.src ? s : null;
-  if (song) audio.src = song.src; else { audio.pause(); audio.removeAttribute("src"); }
+  const next = songs[products[track].name];
+  if (!next || !next.src || next === song) return;
+  song = next;
+  audio.src = song.src;
   showSong();
 }
 function showSong() {
@@ -186,12 +188,9 @@ function showSong() {
     el.querySelector(".names span").textContent = song.artist;
   });
 }
-function trackLength() { return song && audio.duration || TRACK_SECONDS; }
 
-// Turning music off only mutes it, so the song keeps the time
 function syncMusic() {
-  audio.muted = !musicOn;
-  if (playing && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
+  if (playing && musicOn && song) audio.play().catch(e => { if (e.name === "NotAllowedError") waitForClick(); });
   else audio.pause();
 }
 
@@ -223,9 +222,9 @@ function closeNow() { now.close(); }
 
 function tick(t) {
   if (!playing) return;
-  elapsed = song ? audio.currentTime : elapsed + Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
+  elapsed += Math.min(0.25, Math.max(0, t - lastFrame) / 1000); // a hidden tab does not skip ahead
   lastFrame = t;
-  if (!song && elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
+  if (elapsed >= TRACK_SECONDS) go(track + 1); else showTime();
   requestAnimationFrame(tick);
 }
 
@@ -262,6 +261,7 @@ addEventListener("scroll", markMenu, { passive: true });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 loadSong();
+showSong();
 applyLang();
 markMenu();
 if (hasMusic && musicOn) setPlaying(true); // music on arrival, unless the visitor turned it off
