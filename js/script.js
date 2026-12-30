@@ -157,10 +157,12 @@ function setPlaying(on) {
 
 // ---------- Background music: the official YouTube player, loaded only when it is first needed ----------
 const musicBox = document.getElementById("music");
+// Where the side menu has no room for the video (it must stay visible), music plays only in the now playing view
+const roomy = matchMedia("(min-width: 820px) and (min-height: 640px)");
 let yt = null, ytReady = false;
 
 function syncMusic() {
-  const on = playing && musicOn;
+  const on = playing && musicOn && (roomy.matches || now.open);
   if (on && !yt) return loadMusic();
   if (ytReady) on ? yt.playVideo() : yt.pauseVideo();
   if (yt) showMusicBox(on);
@@ -173,6 +175,7 @@ function showMusicBox(on) {
 
 function loadMusic() {
   yt = {}; // loading
+  roomy.onchange = syncMusic;
   showMusicBox(true);
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player("yt", {
@@ -215,6 +218,7 @@ function openNow() {
 function closeNow() {
   behind.forEach(el => { el.inert = false; });
   now.close();
+  syncMusic();
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && now.open) closeNow(); });
 
