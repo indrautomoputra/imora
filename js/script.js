@@ -71,8 +71,8 @@ function applyLang() {
   });
 
   const toggle = document.getElementById("lang-toggle");
-  toggle.textContent = currentLang === "id" ? "English" : "Bahasa Indonesia";
-  toggle.lang = currentLang === "id" ? "en" : "id";
+  toggle.textContent = currentLang === "id" ? "EN" : "ID";
+  toggle.setAttribute("aria-label", currentLang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia");
   document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", label(el.dataset.label)));
 
   renderStats();
@@ -83,19 +83,23 @@ function applyLang() {
   showTrack();
 }
 
+// localStorage throws when the browser blocks site storage; the toggles still work, they just aren't remembered
+function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
 function switchLang() {
   currentLang = currentLang === "id" ? "en" : "id";
-  // localStorage throws when the browser blocks site storage; the toggle still works, it just isn't remembered
-  try { localStorage.setItem("lang", currentLang); } catch (e) {}
+  save("lang", currentLang);
   applyLang();
 }
 
 // ---------- Player: steps through the projects, TRACK_SECONDS each ----------
 const TRACK_SECONDS = 14;
 const now = document.getElementById("now");
-let track = 0, elapsed = 0, playing = false, lastFrame = 0;
+let track = 0, elapsed = 0, playing = false, lastFrame = 0, musicOn = true;
+try { musicOn = localStorage.getItem("music") !== "off"; } catch (e) {}
 
-const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup" };
+const labelsId = { menu: "Menu", player: "Pemutar proyek", prev: "Proyek sebelumnya", next: "Proyek berikutnya", play: "Putar", pause: "Jeda", details: "Lihat rincian proyek", close: "Tutup",
+  light: "Pakai tema terang", dark: "Pakai tema gelap", musicOn: "Nyalakan musik", musicOff: "Matikan musik", musicBox: "Musik latar" };
 const label = key => tr(`labels.${key}`) || labelsId[key];
 const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
 const clock = s => `0:${String(Math.floor(s)).padStart(2, "0")}`;
@@ -120,6 +124,14 @@ function showState() {
     el.setAttribute("aria-label", label(playing ? "pause" : "play"));
     el.querySelector("use").setAttribute("href", playing ? "#i-pause" : "#i-play");
   });
+  all("[data-act=music]", el => {
+    el.setAttribute("aria-label", label(musicOn ? "musicOff" : "musicOn"));
+    el.querySelector("use").setAttribute("href", musicOn ? "#i-note" : "#i-note-off");
+  });
+  const light = document.documentElement.dataset.theme === "light", theme = document.querySelector("[data-act=theme]");
+  theme.setAttribute("aria-label", label(light ? "dark" : "light"));
+  theme.querySelector("use").setAttribute("href", light ? "#i-moon" : "#i-sun");
+  document.querySelector("meta[name=theme-color]").content = light ? "#f5f3f8" : "#0c0a0e";
 }
 
 function showTime() {
@@ -140,7 +152,71 @@ function setPlaying(on) {
   if (on && !playing) { lastFrame = performance.now(); requestAnimationFrame(tick); }
   playing = on;
   showState();
+  syncMusic();
 }
+
+// ---------- Background music: the official YouTube player, loaded only when it is first needed ----------
+const musicBox = document.getElementById("music");
+let yt = null, ytReady = false;
+
+function syncMusic() {
+  const on = playing && musicOn;
+  if (on && !yt) return loadMusic();
+  if (ytReady) on ? yt.playVideo() : yt.pauseVideo();
+  if (yt) showMusicBox(on);
+}
+
+function showMusicBox(on) {
+  musicBox.hidden = !on;
+  document.documentElement.classList.toggle("music", on);
+}
+
+function loadMusic() {
+  yt = {}; // loading
+  showMusicBox(true);
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("yt", {
+      host: "https://www.youtube-nocookie.com",
+      width: 240, height: 200, videoId: musicVideo,
+      playerVars: { playsinline: 1, loop: 1, playlist: musicVideo },
+      events: { onReady: () => { ytReady = true; yt.setVolume(35); syncMusic(); }, onError: dropMusic }
+    });
+  };
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = dropMusic;
+  document.head.append(s);
+}
+
+// No connection or the video is gone: the projects keep playing without music
+function dropMusic() { musicOn = false; showMusicBox(false); showState(); }
+
+function toggleMusic() {
+  musicOn = !musicOn;
+  save("music", musicOn ? "on" : "off");
+  showState();
+  syncMusic();
+}
+
+function switchTheme() {
+  const root = document.documentElement, next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  save("theme", next);
+  showState();
+}
+
+// Not showModal(): that would cover the music box and block its controls. The page behind is made inert instead.
+const behind = document.querySelectorAll("aside, .tools, main, #player");
+function openNow() {
+  if (!now.open) now.show();
+  behind.forEach(el => { el.inert = true; });
+  setPlaying(true);
+}
+function closeNow() {
+  behind.forEach(el => { el.inert = false; });
+  now.close();
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && now.open) closeNow(); });
 
 function tick(t) {
   if (!playing) return;
@@ -159,9 +235,11 @@ const actions = {
   prev: () => go(track - 1),
   next: () => go(track + 1),
   toggle: () => setPlaying(!playing),
-  open: () => { now.showModal(); setPlaying(true); },
-  close: () => now.close(),
-  pick: el => { go(+el.dataset.i); actions.open(); }
+  open: openNow,
+  close: closeNow,
+  theme: switchTheme,
+  music: toggleMusic,
+  pick: el => { go(+el.dataset.i); openNow(); }
 };
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]");
