@@ -35,7 +35,7 @@ const certs = [
 ];
 
 // YouTube video played as background music while the player runs
-const musicVideo = "pAgnJDJN4VA";
+const musicVideo = "r6H9t7A_oLs";
 
 // Coding projects, in display order.
 // img: file in assets/previews (screenshot .webp, or .svg logo when the site is offline); url "#" hides the link;
