@@ -1,16 +1,16 @@
 const en = {
-  nav: ["Home", "Story", "About", "Skills", "Portfolio", "Contact"],
+  nav: ["Home", "Journey", "Observatory", "Instruments", "Portfolio", "Signal"],
   greeting: "Hello, I'm",
-  heroSub: "Information Management & GIS for humanitarian data and emergency response.",
-  heroCta: ["Start the Story", "See Portfolio"],
+  heroSub: "Information Management & GIS for humanitarian data and emergency response — reading the field like reading the sky.",
+  heroCta: ["Start the Journey", "See Portfolio"],
   story: [
-    { role: "2016 – 2017 · Assessment, Medical Team, and Command Post", title: "First steps in Palopo", text: "After basic volunteer (KSR) training in 2015, I became a staff member at PMI Palopo. In those years I joined the Marobo flood assessment, the medical team in Sampoddo, and the command post for the Angkona landslide in East Luwu." },
-    { role: "2018 · Data & Information Center, Palu", title: "When the ground moved in Central Sulawesi", text: "In March I joined PMI's logistics and command post simulation in Sigi. Six months later the earthquake, tsunami, and liquefaction were real, and I served in the data and information team." },
-    { role: "2020 · Command Post Support, Masamba", title: "A pandemic and a flash flood in North Luwu", text: "The year opened with PMI's command post internship in Banten. I then served at the COVID-19 response post and supported the command post for the Masamba flash flood." },
-    { role: "2021 · Command Post Support and Relief Distribution", title: "Five responses in one year", text: "The West Sulawesi earthquake, floods in Palopo and Luwu, a flash flood in Jeneponto, and a landslide in Palopo." },
-    { role: "2022 – 2023 · Training Supervisor and Trainer", title: "Preparing the next volunteers", text: "In May 2022 I joined the staff of PMI South Sulawesi. I ran volunteer (KSR) training in Enrekang, Jeneponto, Palopo, and Selayar plus WASH operator training, while still joining flood relief distribution in Wajo." },
-    { role: "2024 · Data & Information Center Coordinator", title: "Drought in South Sulawesi", text: "Coordinated data and information at the drought command post, then facilitated the nationwide mapping of PMI's capacity (GCDB)." },
-    { role: "2023, 2024, 2026 · Drought Response", title: "Field data becomes one picture", text: "Three years serving in the drought response. This is the clean water PMI delivered in South Sulawesi, recorded in the dashboard I built." }
+    { role: "2016 – 2017 · Liftoff · Assessment, Medical Team, and Command Post", title: "First steps in Palopo", text: "After basic volunteer (KSR) training in 2015, I became a staff member at PMI Palopo. In those years I joined the Marobo flood assessment, the medical team in Sampoddo, and the command post for the Angkona landslide in East Luwu." },
+    { role: "2018 · Orbit Palu · Data & Information Center", title: "When the ground moved in Central Sulawesi", text: "In March I joined PMI's logistics and command post simulation in Sigi. Six months later the earthquake, tsunami, and liquefaction were real, and I served in the data and information team." },
+    { role: "2020 · Command Post Gravity · Masamba", title: "A pandemic and a flash flood in North Luwu", text: "The year opened with PMI's command post internship in Banten. I then served at the COVID-19 response post and supported the command post for the Masamba flash flood." },
+    { role: "2021 · Fast Track · Command Post Support and Distribution", title: "Five responses in one year", text: "The West Sulawesi earthquake, floods in Palopo and Luwu, a flash flood in Jeneponto, and a landslide in Palopo." },
+    { role: "2022 – 2023 · Training Base · Training Supervisor and Trainer", title: "Preparing the next volunteers", text: "In May 2022 I joined the staff of PMI South Sulawesi. I ran volunteer (KSR) training in Enrekang, Jeneponto, Palopo, and Selayar plus WASH operator training, while still joining flood relief distribution in Wajo." },
+    { role: "2024 · Star Map · Data & Information Center Coordinator", title: "Drought in South Sulawesi", text: "Coordinated data and information at the drought command post, then facilitated the nationwide mapping of PMI's capacity (GCDB)." },
+    { role: "2023, 2024, 2026 · Data Constellation · Drought Response", title: "Field data becomes one picture", text: "Three years serving in the drought response. This is the clean water PMI delivered in South Sulawesi, recorded in the dashboard I built." }
   ],
   // the first number in each value is animated (data-count in index.html holds the target)
   storyNums: [
@@ -20,20 +20,20 @@ const en = {
   ],
   motion: { pause: "Pause motion", play: "Play motion" },
   sections: {
-    keahlian: "Skills",
-    sertifikat: "Certifications & Training",
-    portofolio: "Portfolio",
-    kontak: "Get in Touch"
+    keahlian: "Navigation Instruments",
+    sertifikat: "Training Log",
+    portofolio: "Constellation of Work",
+    kontak: "Send a Signal"
   },
-  keahlianSub: "Tools and platforms I use for humanitarian data management and GIS.",
-  sertifikatSub: "2 competency certifications and 13 selected trainings out of 20+ completed.",
-  portofolioSub: "13 products - dashboards, infographics, mapping, web apps, a website, e-learning, a style guide, and a Windows tool.",
-  kontakSub: "For collaboration, further information, or humanitarian data needs.",
+  keahlianSub: "Instruments and platforms I use to read the humanitarian data field and GIS.",
+  sertifikatSub: "2 competency certifications and 13 selected trainings from 20+ completed — a climbing log that shaped my trajectory.",
+  portofolioSub: "13 products - dashboards, infographics, mapping, web apps, a website, e-learning, a style guide, and a Windows tool; each card a point of light in the constellation.",
+  kontakSub: "For collaboration, further information, or humanitarian data needs. The signal is always open.",
   stats: ["Years Experience", "Assignments", "Trainings", "Products"],
-  tentangTitle: "About Me",
+  tentangTitle: "My Observatory",
   about: [
     "Joined PMI (Indonesian Red Cross) in 2015 and became a staff member at PMI South Sulawesi in May 2022. Experienced in Information Management (IM), disaster emergency response, and humanitarian data management.",
-    "Focused on Information Management in every operation: managing, presenting, and distributing accurate, timely humanitarian data to support decision-making."
+    "Focused on Information Management in every operation: managing, presenting, and distributing accurate, timely humanitarian data to support decisions — mapping the field like reading the sky."
   ],
   facts: [
     { title: "Response Experience", items: ["Earthquake", "Tsunami", "Flood", "Drought", "Pandemic"] },
