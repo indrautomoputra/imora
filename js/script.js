@@ -22,49 +22,50 @@ function tr(key) {
 
 function renderStats() {
   document.getElementById("stats-container").innerHTML = profile.stats.map((s, i) =>
-    `<div class="tile"><p class="num" data-count="${parseInt(s.value)}">${s.value}</p><p>${tr(`stats.${i}`) || s.label}</p></div>`
+    `<div class="stat"><p class="num" data-count="${parseInt(s.value)}">${s.value}</p><p class="stat-label mono">${tr(`stats.${i}`) || s.label}</p></div>`
   ).join("");
 }
 
 function renderFacts() {
   document.getElementById("facts").innerHTML = profile.facts.map((f, i) => {
     const t = tr(`facts.${i}`) || f;
-    return `<div><h3>${t.title}</h3><ul class="tags">${t.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+    return `<div class="fact"><h3 class="mono">${t.title}</h3><ul class="fact-items">${t.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
   }).join("");
 }
 
 function renderSkills() {
   document.getElementById("skills-groups").innerHTML = Object.entries(profile.skills).map(([group, items]) =>
-    `<div class="tile"><h3>${tr(`skillGroups.${group}`) || group}</h3>
-      <ul>${items.map(s => `<li><i class="${iconClass(s.icon)}" aria-hidden="true"></i>${s.name}</li>`).join("")}</ul></div>`
+    `<div class="skill-group"><h3 class="mono">${tr(`skillGroups.${group}`) || group}</h3>
+      <ul>${items.map(s => `<li><i class="${iconClass(s.icon)}" aria-hidden="true"></i><span>${s.name}</span></li>`).join("")}</ul></div>`
   ).join("");
 }
 
 function renderCerts() {
   document.getElementById("cert-badges").innerHTML = (tr("certs") || certs).map(g =>
-    `<div><h3>${g.title}</h3>
-      <ul>${g.items.map(c => `<li class="tile"><i class="fas fa-award" aria-hidden="true"></i><span>${c}</span></li>`).join("")}</ul></div>`
+    `<div class="cert-group"><h3 class="mono">${g.title}</h3>
+      <ul>${g.items.map(c => `<li>${c}</li>`).join("")}</ul></div>`
   ).join("");
 }
 
-// js/scene.js positions these cards as a 3D carousel on scroll
 function renderProducts() {
   document.getElementById("products-container").innerHTML = products.map((p, i) => {
     const name = tr(`products.${i}.name`) || p.name;
     const view = tr("lihat") || "Lihat proyek";
     const links = p.links
-      ? `<p class="links-label">${tr("trainingSites") || "Situs pelatihan"}</p>
+      ? `<p class="links-label mono">${tr("trainingSites") || "Situs pelatihan"}</p>
         <ul class="tags">${p.links.map(l => `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a></li>`).join("")}</ul>`
       : "";
     const cta = p.url !== "#"
-      ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn" aria-label="${view}: ${name}">${view} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
+      ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="${view}: ${name}">${view} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
       : "";
     return `<article class="card">
-      <div class="meta"><span>${tr(`types.${p.type}`) || p.type}</span><span>${p.year}</span></div>
-      <img src="assets/previews/${p.img}" alt="" width="800" height="450" loading="lazy" />
-      <h3>${name}</h3>
-      <p>${tr(`products.${i}.desc`) || p.desc}</p>
-      ${links}${cta}
+      <div class="card-media"><img src="assets/previews/${p.img}" alt="" width="800" height="450" loading="lazy" /><span class="card-no mono">${String(i + 1).padStart(2, "0")}</span></div>
+      <div class="card-body">
+        <div class="meta mono"><span>${tr(`types.${p.type}`) || p.type}</span><span>${p.year}</span></div>
+        <h3>${name}</h3>
+        <p>${tr(`products.${i}.desc`) || p.desc}</p>
+        ${links}${cta}
+      </div>
     </article>`;
   }).join("");
 }
@@ -78,7 +79,6 @@ function applyLang() {
   });
 
   document.querySelector("#lang-toggle span").textContent = currentLang === "id" ? "EN" : "ID";
-  updateMotionToggle();
 
   renderStats();
   renderFacts();
@@ -94,11 +94,63 @@ function switchLang() {
   applyLang();
 }
 
-function updateMotionToggle() {
-  const btn = document.getElementById("motion-toggle");
-  btn.title = motionPaused ? tr("motion.play") || "Putar gerak" : tr("motion.pause") || "Jeda gerak";
-  btn.setAttribute("aria-label", btn.title);
-  btn.querySelector("i").className = motionPaused ? "fas fa-play" : "fas fa-pause";
+// Generative space-ambient arpeggio (Web Audio), starts on first user interaction.
+let audioCtx = null, musicGain = null, musicBus = null, musicStarted = false, arpStep = 0, chordIdx = 0, padVoices = [];
+const PROG = [[146.83, 220, 293.66, 369.99], [123.47, 185, 246.94, 369.99], [98, 146.83, 196, 293.66], [110, 164.81, 220, 329.63]];
+const ARP = [0, 1, 2, 3, 2, 1, 3, 1];
+
+function setupMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  musicGain = audioCtx.createGain();
+  musicGain.gain.value = 0;
+  musicGain.connect(audioCtx.destination);
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = "lowpass"; lp.frequency.value = 1400; lp.Q.value = 0.5;
+  lp.connect(musicGain);
+  const delay = audioCtx.createDelay(1), fb = audioCtx.createGain(), wet = audioCtx.createGain();
+  delay.delayTime.value = 0.42; fb.gain.value = 0.36; wet.gain.value = 0.28;
+  delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(musicGain);
+  musicBus = audioCtx.createGain(); musicBus.gain.value = 0.5;
+  musicBus.connect(lp); musicBus.connect(delay);
+  padVoices = PROG[0].map((f, i) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = f / 2; g.gain.value = 0.05;
+    o.connect(g); g.connect(musicBus); o.start();
+    return { o, g };
+  });
+}
+
+function pluck(f, when, vol) {
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(vol, when + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 1.8);
+  o.connect(g); g.connect(musicBus); o.start(when); o.stop(when + 1.9);
+}
+
+function arpTick() {
+  const now = audioCtx.currentTime;
+  const c = PROG[chordIdx];
+  if (arpStep % 32 === 0 && arpStep > 0) {
+    chordIdx = (chordIdx + 1) % PROG.length;
+    padVoices.forEach((v, i) => v.o.frequency.setTargetAtTime(PROG[chordIdx][i] / 2, now, 1.6));
+  }
+  if (arpStep % 2 === 0 || Math.random() < 0.25) pluck(c[ARP[arpStep % 8]] * 2, now, arpStep % 8 === 0 ? 0.05 : 0.032);
+  if (arpStep % 16 === 0) pluck(c[0] / 2, now, 0.07);
+  arpStep++;
+}
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+  try {
+    setupMusic();
+    audioCtx.resume();
+    musicGain.gain.setTargetAtTime(0.14, audioCtx.currentTime, 0.8);
+    setInterval(arpTick, 390);
+    arpTick();
+  } catch (e) { musicStarted = false; }
 }
 
 function toggleMobileMenu() {
@@ -130,7 +182,7 @@ function initMotion() {
   if (!window.Motion) { document.documentElement.classList.remove("js"); return; }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const { animate, inView, stagger } = Motion;
-  const spring = { type: "spring", stiffness: 160, damping: 20 };
+  const ease = [0.2, 0.75, 0.2, 1];
 
   // Name lands letter by letter; the label keeps it one name for screen readers
   const name = document.getElementById("hero-name");
@@ -138,15 +190,15 @@ function initMotion() {
   name.setAttribute("aria-label", words.join(" "));
   name.innerHTML = words.map(w => `<span class="word" aria-hidden="true">${[...w].map(c => `<span class="char">${c}</span>`).join("")}</span>`).join(" ");
   name.style.opacity = 1;
-  animate(name.querySelectorAll(".char"), { opacity: [0, 1], y: [80, 0], rotateX: [-90, 0], filter: ["blur(12px)", "blur(0px)"] }, { ...spring, delay: stagger(0.05) });
+  animate(name.querySelectorAll(".char"), { opacity: [0, 1], y: [70, 0], filter: ["blur(10px)", "blur(0px)"] }, { duration: 0.9, ease, delay: stagger(0.035) });
 
   document.querySelectorAll("[data-reveal]").forEach(el => {
-    inView(el, () => { animate(el, { opacity: [0, 1], y: [50, 0] }, spring); }, { amount: 0.15 });
+    inView(el, () => { animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.7, ease }); }, { amount: 0.15 });
   });
 
   document.querySelectorAll("[data-stagger]").forEach(el => {
     inView(el, () => {
-      animate(el.children, { opacity: [0, 1], y: [60, 0], rotateX: [-25, 0], scale: [0.94, 1] }, { ...spring, delay: stagger(0.05) })
+      animate(el.children, { opacity: [0, 1], y: [26, 0] }, { duration: 0.65, ease, delay: stagger(0.05) })
         .then(() => el.classList.add("is-in"));
     }, { amount: 0.05 });
   });
@@ -158,7 +210,7 @@ function initMotion() {
 
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("motion-toggle").onclick = () => { motionPaused = !motionPaused; updateMotionToggle(); };
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach(ev => addEventListener(ev, startMusic, { once: true, passive: true }));
 
   applyLang();
   initMotion();
